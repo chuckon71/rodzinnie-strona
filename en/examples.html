@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- seo:start -->
+<link rel="alternate" hreflang="pl" href="https://rodzinnie.org/przyklady.html">
+<link rel="alternate" hreflang="en" href="https://rodzinnie.org/en/examples.html">
+<link rel="alternate" hreflang="x-default" href="https://rodzinnie.org/przyklady.html">
+
+<link rel="canonical" href="https://rodzinnie.org/en/examples.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#b3261e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Rodzinnie">
+<meta property="og:url" content="https://rodzinnie.org/en/examples.html">
+<meta property="og:title" content="Research examples – Rodzinnie">
+<meta property="og:description" content="What careful genealogical research looks like: a WWI prisoner of war traced through online sources, the family name in the 1723 Silesian land survey, and two women with the same name told apart – each split into certain, hypothesis and unknown.">
+<meta property="og:image" content="https://rodzinnie.org/img/podglad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+<title>Research examples – Rodzinnie</title>
+<meta name="description" content="What careful genealogical research looks like: a WWI prisoner of war traced through online sources, the family name in the 1723 Silesian land survey, and two women with the same name told apart – each split into certain, hypothesis and unknown.">
+<style>
+:root{
+  --paper:#f6f1e7; --paper-2:#efe7d6; --card:#fbf8f1; --ink:#22201c; --ink-2:#5a5347;
+  --line:#d8cdb6; --red:#b3261e; --red-ink:#8f1d17; --green:#2f4a3c;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#1b1915; --paper-2:#23201a; --card:#26231d; --ink:#ece5d6; --ink-2:#b0a792;
+  --line:#3d382e; --red:#e5645b; --red-ink:#f08a82; --green:#9cc3ad;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.5vw,2.5rem)}
+h3{font-size:1.25rem}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+.kicker{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink);font-weight:600;margin-bottom:12px}
+.lead{color:var(--ink-2);max-width:60ch;margin-top:14px}
+
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font-family:var(--serif);font-size:1.4rem;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo .tag{font:500 .78rem var(--sans);color:var(--ink-2);letter-spacing:.04em;border-left:1px solid var(--line);padding-left:10px}
+@media (max-width:420px){.logo .tag{display:none}}
+.logo i{display:block;width:18px;height:18px;border:2.5px solid var(--red);border-radius:2px}
+nav{display:flex;gap:22px;font-size:.95rem}
+nav a{text-decoration:none;color:var(--ink-2)}
+nav a:hover{color:var(--ink)}
+@media (max-width:720px){header .wrap{height:auto;flex-wrap:wrap;padding-top:10px;row-gap:2px}nav{width:100%;overflow-x:auto;white-space:nowrap;gap:18px;align-items:center;padding:6px 0 8px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:none}header .wrap{position:relative}nav .btn{position:absolute;right:24px;top:9px}html{scroll-padding-top:100px}}
+
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:4px;border:0;font:600 1rem var(--sans);cursor:pointer}
+.btn:hover{background:var(--red-ink)}
+@media (prefers-color-scheme:dark){.btn{color:#1b1915}.btn:hover{color:#1b1915}}
+.btn.small{padding:8px 14px;font-size:.9rem}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink-2)}
+.btn.ghost:hover{background:var(--paper-2);color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+.hero{padding:64px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero p.lead{font-size:1.15rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+/* karta „aktu” z czerwoną ramką */
+.akt{background:var(--card);border:1px solid var(--line);padding:26px 26px 22px;font-family:var(--serif);box-shadow:0 12px 30px -18px rgba(0,0,0,.45);transform:rotate(1.2deg)}
+.akt small{display:block;font:600 .7rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+.akt .row{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:9px 8px;font-style:italic;color:var(--ink-2);border-bottom:1px dotted var(--line)}
+.akt .row b{font-style:normal;font-weight:400}
+.akt .row.hit{border:2.5px solid var(--red);border-radius:2px;color:var(--ink);margin:4px -4px;position:relative}
+.akt .row.hit::after{content:"to ten wpis";position:absolute;right:-8px;top:-13px;background:var(--red);color:#fff;font:600 .68rem var(--sans);letter-spacing:.06em;padding:2px 8px;border-radius:2px}
+@media (prefers-color-scheme:dark){.akt .row.hit::after{color:#1b1915}}
+.akt figcaption{font:.82rem var(--sans);color:var(--ink-2);margin-top:14px}
+
+.band{background:var(--paper-2);border-block:1px solid var(--line)}
+.grid{display:grid;gap:20px;margin-top:36px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px}
+.card p{color:var(--ink-2);margin-top:8px;font-size:.97rem}
+
+.steps{counter-reset:s}
+.steps .card{border-top:3px solid var(--green)}
+.steps .card::before{counter-increment:s;content:"0" counter(s);font:700 1.6rem var(--serif);color:var(--green);display:block;margin-bottom:10px}
+
+.finds .card{border-left:3px solid var(--red)}
+.finds .card span{font:600 .75rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--red-ink)}
+.finds h3{margin-top:6px}
+
+.price{display:flex;flex-direction:column}
+.price .amt{font:700 1.9rem var(--serif);margin-top:10px;font-variant-numeric:tabular-nums}
+.price ul{margin:14px 0 0;padding-left:18px;color:var(--ink-2);font-size:.95rem}
+.price li{margin:4px 0}
+.price.top{border:2.5px solid var(--red)}
+.note{margin-top:22px;color:var(--ink-2);font-size:.95rem;max-width:75ch}
+
+.src{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.src li{border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:99px;font-size:.9rem}
+
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:600 1.1rem var(--serif)}
+details p{color:var(--ink-2);margin-top:10px;max-width:70ch}
+
+form{display:grid;gap:14px;max-width:560px;margin-top:28px}
+label{font-weight:600;font-size:.92rem;display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:11px 12px;width:100%}
+textarea{min-height:130px;resize:vertical}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--ink-2);font-size:.9rem}
+
+.doc{max-width:780px}
+.doc h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:14px}
+.doc h2{font-size:1.7rem;margin:56px 0 6px}
+.doc h3{font-size:1.15rem;margin:28px 0 8px}
+.doc p,.doc li{color:var(--ink-2)}
+.doc p{margin:12px 0}
+.doc ul{padding-left:22px}
+.doc li{margin:6px 0}
+.case-meta{font:600 .78rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--red-ink)}
+.tbl{overflow-x:auto;margin:16px 0}
+.doc table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--paper-2)}
+.scans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media (max-width:640px){.scans{grid-template-columns:1fr}}
+.scans figure{margin:0}
+.scans img{width:100%;height:auto;border:1px solid var(--line);background:#fff;display:block}
+.scans figcaption{font-size:.82rem;color:var(--ink-2);margin-top:6px}
+.verdict{display:grid;gap:10px;margin:18px 0}
+.verdict div{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);padding:12px 16px;border-radius:3px}
+.verdict div.hyp{border-left-color:#b8862b}
+.verdict div.no{border-left-color:var(--ink-2)}
+.verdict b{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;color:var(--ink)}
+.verdict p{margin:0}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/en/"><i aria-hidden="true"></i>Rodzinnie<span class="tag">ancestry research</span></a><nav aria-label="Main"><a href="/en/#pricing">Pricing</a><a class="btn small" href="/en/#contact">Contact</a></nav></div></header>
+<main><section><div class="wrap doc">
+
+<p class="kicker">Examples</p>
+<h1>What careful research looks like</h1>
+<p class="lead">Examples from research into my own family – the Czakons of Pawłowice in Upper Silesia. Each one follows the same approach you get in a report: what is <strong>certain</strong> (because a document shows it), what is a <strong>hypothesis</strong>, and what we <strong>do not know yet</strong>.</p>
+
+<h2 id="soldier">A great-grandfather taken prisoner by the Americans</h2>
+<p class="case-meta">Karol (Karl) Czakon, 1894–1967 · World War I · sources available online</p>
+
+<p>Starting point: a family tradition that great-grandfather Karol served in the Kaiser’s army in World War I, and his date of birth from his gravestone. Everything below was found in sources anyone can access online – you just need to know where and how to look.</p>
+
+<h3>Step 1: the Prussian casualty lists</h3>
+<p>The casualty lists (<em>Verlustlisten</em>) published during the war have been scanned and partly indexed by the German Computer Genealogy Association (genealogy.net). In the issue of 17 February 1919, under the 6th company of Infantry Regiment No. 353, there is this entry:</p>
+
+<div class="scans" style="grid-template-columns:1fr">
+<figure><img src="/img/lista-strat-1919-czakon.jpg" alt="Clipping from the Prussian casualty list of 1919: heading Infanterie-Regiment Nr. 353, 6. Komp. and the entry Czakon, Karl – 26.10.94 Pawlowitz, Pless – vermisst, framed in red" loading="lazy" width="936" height="186"><figcaption>“Czakon, Karl – 26.10.94 Pawlowitz, Pleß – vermißt” (missing). Deutsche Verlustlisten, Prussia no. 1367, p. 29223, 17 Feb 1919; scan: genealogy.net.</figcaption></figure>
+</div>
+
+<p>The online index gave only the name and the place. The scan itself showed the date of birth – <strong>26 October 1894</strong>, the same as on Karol’s gravestone. That confirmed it was him, and it corrected the family story: he was born in Pawłowice (Pawlowitz), not in the neighbouring village.</p>
+
+<h3>Step 2: the Red Cross prisoner index</h3>
+<p>“Missing” at the end of the war often means “taken prisoner”. The International Committee of the Red Cross has put its WWI prisoner index online. The catch: the German index is sorted <strong>phonetically</strong> – names beginning with “Cz” are not under C but under “Tsch”. Karol’s card is filed behind the divider “TSCHAK”, and it leads to an American list of prisoners dated 22 November 1918:</p>
+
+<blockquote>106115 — Czakon — Karl — Oct. 26/94 — Musketier — 6th Co. 2nd Bn. Inf.Regt. 353 — Father, Czakon Georg, Pawlowitz Kreis Pless — Argonnen, Nov. 1st 1918</blockquote>
+
+<p>One line, and it gives the day and place of capture (the Argonne, 1 November 1918), the unit down to the company and – most valuable for genealogy – <strong>his father’s name</strong>. Georg (Jerzy) Czakon of Pawłowice leads on to his own civil marriage record of 1894 and to the next generation.</p>
+
+<h3>Step 3: the regimental history</h3>
+<p>The regimental history published in 1938 (digitized by the Württemberg State Library) does not name Karol, but it describes his company’s path: 1915–1917 in the trenches by Lake Gateni in Latvia; transfer to the Western Front in early 1918; and on 1 November 1918 – the first day of the final American offensive in the Meuse-Argonne – in that fighting the regiment lost 17 officers and 543 men, most of them taken prisoner.</p>
+
+<div class="verdict">
+<div><b>Certain</b><p>Karol Czakon, born 26 October 1894 in Pawłowice, son of Jerzy (Georg), served in the 6th company of Infantry Regiment 353 and was captured by American forces in the Argonne on 1 November 1918 (prisoner no. 106115).</p></div>
+<div class="hyp"><b>Inferred from the unit history</b><p>The years 1915–1917 on the Latvian front and his place in the line on 1 November (between Rémonville and Andevanne, facing the US 89th Division) are his company’s path. What he did personally, the sources do not say.</p></div>
+<div class="no"><b>Not known yet</b><p>Which camp he was held in and when he returned home – prisoners held by the Americans were usually released in 1919. A search in the German Federal Archives may answer this, although many Prussian army files from WWI did not survive.</p></div>
+</div>
+
+<h2 id="cadastre">The Czakans in the land survey of 1723</h2>
+<p class="case-meta">Jarząbkowice (Jarzombkowitz) · Carolinian land survey 1723–1726 · State Archives in Wrocław</p>
+
+<p>The oldest parish records naming the Czakans near Pawłowice date from around 1800. Before that the registers are silent – either lost or not yet searched. What then?</p>
+
+<p>I turned to the <strong>Carolinian land survey</strong> (<em>Karolinischer Kataster</em>) – a great tax survey of Silesia ordered by Emperor Charles VI. For every village there are two versions: the declaration of 1723, signed by the village jurors, and the officials’ later revision. Scans are online at the State Archives in Wrocław.</p>
+
+<p>In the volume for the Pless estate, in the gardens column for the village of Jarząbkowice, there are four holders of this name – in both versions of the survey (a fifth, George, appears only in other columns):</p>
+
+<div class="tbl"><table>
+<thead><tr><th>No.</th><th>Declaration 1723, fol. 315</th><th>Revision (submitted 20 May 1726), fol. 324</th><th>Garden (seed sown)</th></tr></thead>
+<tbody>
+<tr><td>4</td><td>Kuba Czakon</td><td>Jakob Czakan</td><td>1/16</td></tr>
+<tr><td>5</td><td>Martin Czakon</td><td>Martin Czakan</td><td>1/16</td></tr>
+<tr><td>7</td><td>Simon Czakon</td><td>Simon Czakan</td><td>1/2</td></tr>
+<tr><td>8</td><td>Caspar Czakon</td><td>Caspar Czakan</td><td>1/8</td></tr>
+</tbody></table></div>
+
+<div class="scans">
+<figure><img src="/img/kataster-1723-jarzabkowice.jpg" alt="Carolinian land survey 1723, Jarząbkowice, declaration: list of gardens with four Czakon entries framed in red" loading="lazy" width="1033" height="1600"><figcaption>Declaration of 1723, fol. 315. State Archives in Wrocław, ref. 82/164/0/15/189.</figcaption></figure>
+<figure><img src="/img/kataster-1726-jarzabkowice.jpg" alt="Carolinian land survey 1726, Jarząbkowice, revision of 20 May 1726: list of gardens with four Czakan entries framed in red" loading="lazy" width="1031" height="1600"><figcaption>Revision, submitted 20 May 1726, fol. 324. State Archives in Wrocław, ref. 82/164/0/15/189.</figcaption></figure>
+</div>
+
+<div class="verdict">
+<div><b>Certain</b><p>The gardens column of both versions lists four holders named Czakon/Czakan: Jakob, Martin, Simon and Caspar – names, order and sown area match. Other columns show a fifth, George (a pond, woodland, two cows and a pig), and the 1723 declaration is signed “Martin Czakon geschworner” – Martin was a village juror.</p></div>
+<div class="hyp"><b>Hypothesis</b><p>One of them may be an ancestor of the later Czakons of Pawłowice – same area, same rare surname. But the chain of records between 1726 and the first known ancestors still has a gap.</p></div>
+<div class="no"><b>Not known yet</b><p>Whether these Czakans were related, and which of them – if any – the family descends from.</p></div>
+</div>
+
+<p>Why is this a good example? Because it shows what I do <em>not</em> do: I don’t “draw in” an ancestor just because the surname fits. In a report, a find like this goes under hypotheses, together with a plan for confirming it.</p>
+
+<h2 id="two-annas">Two Anna Matuszyńskas from one village</h2>
+<p class="case-meta">Pruchna (Cieszyn Silesia) · 1831–1841 · Geneteka indexes of the parish registers</p>
+
+<p>A common trap in genealogy: two people with the same name, from the same village, in the same years. In the parish of Pruchna in the 1830s there were two unmarried women called Anna Matuszyńska. One married a Czakon, the other a Błachut. They are easy to mix up – and to give the wrong parents in a family tree.</p>
+
+<div class="tbl"><table>
+<thead><tr><th></th><th>Anna – wife of Czakon</th><th>Anna – wife of Błachut</th></tr></thead>
+<tbody>
+<tr><td>Marriage</td><td>31 Jan 1831, record 1</td><td>9 Jul 1839, record 5</td></tr>
+<tr><td>Husband</td><td>Andrzej Czakon, bachelor, 30, cottager, house no. 107</td><td>Adam Błachut, widower, 37, lodger, house no. 89</td></tr>
+<tr><td>Bride’s age</td><td>26 (born c. 1805)</td><td>30 (born c. 1809)</td></tr>
+<tr><td>Father</td><td>Andrzej Matuszyński, farmer</td><td>Józef Matuszyński, cottager</td></tr>
+<tr><td>Children</td><td>Ewa (c. 1832), Józef (c. 1835)</td><td>Adam (1840), Józef (1841)</td></tr>
+</tbody></table></div>
+
+<div class="verdict">
+<div><b>Shown by the indexes</b><p>These are two different women: different fathers and ages, and when the second Anna married for the first time in 1839, the first had been married with children for eight years.</p></div>
+<div class="hyp"><b>Hypothesis</b><p>The two were first cousins – granddaughters of Jakub Matuszyński, whose sons Andrzej and Józef married in Pruchna in 1792 and 1794. A strong lead, but births before 1815 are not indexed, so only the registers themselves can confirm it.</p></div>
+<div class="no"><b>What it rests on</b><p>The Geneteka indexes. The next step is to view the scans of the Pruchna registers and compare them with the index – indexes can be wrong.</p></div>
+</div>
+
+<h2>Would you like a report like this about your family?</h2>
+<p>Start with a free 20-minute consultation. I will tell you honestly what can be found before you pay anything.</p>
+<div class="cta"><a class="btn" href="/en/#contact">Book a free consultation</a><a class="btn ghost" href="/en/#pricing">See pricing</a></div>
+
+</div></section></main>
+<footer><div class="wrap">© 2026 Rodzinnie · <a href="/en/">Home</a> · <a href="mailto:kontakt@rodzinnie.org">kontakt@rodzinnie.org</a> · <a href="/przyklady.html" hreflang="pl">Polski</a> · <a href="/en/privacy.html">Privacy policy</a></div></footer>
+</body>
+</html>
