@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /dziekuje.html
+Disallow: /en/thanks.html
+
+Sitemap: https://rodzinnie.org/sitemap.xml

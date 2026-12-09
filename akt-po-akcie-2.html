@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- seo:start -->
+
+<link rel="canonical" href="https://rodzinnie.org/akt-po-akcie-2.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#b3261e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Rodzinnie">
+<meta property="og:url" content="https://rodzinnie.org/akt-po-akcie-2.html">
+<meta property="og:title" content="Akt po akcie, odcinek 2: Jasowie z Huciska i wędrowiec z Austrii | Rodzinnie">
+<meta property="og:description" content="Animacja z prawdziwych poszukiwań: od aktu ślubu z 1911 roku spod Kielc do Piotra „urodzonego w Austryi”. Akty po polsku i po rosyjsku, ziemia z uwłaszczenia i cholera 1831 roku.">
+<meta property="og:image" content="https://rodzinnie.org/img/podglad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+<title>Akt po akcie, odcinek 2: Jasowie z Huciska i wędrowiec z Austrii | Rodzinnie</title>
+<meta name="description" content="Animacja z prawdziwych poszukiwań: od aktu ślubu z 1911 roku spod Kielc do Piotra „urodzonego w Austryi”. Akty po polsku i po rosyjsku, ziemia z uwłaszczenia i cholera 1831 roku.">
+<style>
+:root{
+  --tlo1:#100e0a; --tlo2:#1b1915; --zloto:#e9c46a; --zloto2:#ffe09a; --krem:#f6f1e7; --szary:#b0a792;
+  --m:#9db8d6; --k:#e3a9b6; --karta:rgba(38,35,29,.86); --linia:rgba(233,196,106,.5);
+  --red:#e5645b; --red2:#b3261e;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--tlo1);overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--krem)}
+body{background:radial-gradient(ellipse at 50% 30%, #3a2f1f 0%, var(--tlo2) 38%, var(--tlo1) 82%)}
+#czastki{position:fixed;inset:0;z-index:0}
+#scena-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:1}
+#scena{position:relative;width:1760px;height:1000px;transform-origin:center center;flex:none}
+/* nagłówek */
+#naglowek{position:absolute;left:40px;top:22px;right:40px;height:90px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#dzien-info{opacity:0;transition:opacity .8s}
+#dzien-info .nr{font-family:var(--serif);font-size:38px;font-weight:700;color:var(--zloto);letter-spacing:.5px;text-shadow:0 0 24px rgba(243,201,105,.35)}
+#dzien-info .tyt{font-size:19px;color:var(--szary);margin-top:2px;max-width:900px}
+#liczniki{display:flex;gap:34px;text-align:right}
+.licznik .w{font-family:var(--serif);font-size:46px;font-weight:700;color:var(--krem);line-height:1}
+.licznik .e{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--szary);margin-top:4px}
+/* drzewo */
+#linie{position:absolute;left:0;top:0;width:1760px;height:1000px;overflow:visible;pointer-events:none}
+#linie path{fill:none;stroke:var(--linia);stroke-width:2.2;filter:drop-shadow(0 0 4px rgba(243,201,105,.45))}
+#promienie{position:absolute;left:0;top:0;width:1760px;height:1000px;overflow:visible;pointer-events:none;z-index:6}
+.karta{position:absolute;width:150px;height:84px;border-radius:12px;padding:8px 10px 7px;background:var(--karta);
+  border:1.6px solid var(--m);box-shadow:0 6px 22px rgba(0,0,0,.45),inset 0 0 18px rgba(127,178,255,.08);
+  backdrop-filter:blur(3px);transform:scale(0);opacity:0;will-change:transform,left,top;z-index:3}
+.karta.k{border-color:var(--k);box-shadow:0 6px 22px rgba(0,0,0,.45),inset 0 0 18px rgba(255,158,192,.08)}
+.karta.hip{border-style:dashed;background:rgba(38,35,29,.5)}
+.karta.proband{border-color:var(--zloto);box-shadow:0 0 26px rgba(243,201,105,.35);text-align:center}
+.karta.proband .im{margin-top:10px}
+.karta .im{font-family:var(--serif);font-weight:700;font-size:15.5px;line-height:1.05;color:var(--krem);max-height:36px;overflow:hidden}
+.karta .op{font-size:10.4px;line-height:1.25;color:var(--szary);margin-top:4px;max-height:28px;overflow:hidden}
+.karta .dok{position:absolute;right:-9px;top:-10px;min-width:24px;height:24px;border-radius:12px;padding:0 6px;background:linear-gradient(135deg,var(--zloto2),#d99b2b);
+  color:#2a1a00;font-weight:700;font-size:12px;display:none;align-items:center;justify-content:center;gap:3px;box-shadow:0 0 12px rgba(243,201,105,.7)}
+.karta .dok::before{content:"";width:8px;height:10px;background:#2a1a00;clip-path:polygon(0 0,70% 0,100% 30%,100% 100%,0 100%);opacity:.75}
+.karta .znacznik{position:absolute;left:10px;bottom:-11px;white-space:nowrap;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:9px;
+  background:var(--zloto);color:#2a1a00;font-weight:700;opacity:0;transform:translateY(4px);transition:all .5s}
+.karta.blysk{animation:blysk 1.3s ease-out}
+@keyframes blysk{0%{box-shadow:0 0 0 0 rgba(255,223,143,.95),0 0 40px rgba(255,223,143,.9)}100%{box-shadow:0 0 0 18px rgba(255,223,143,0),0 6px 22px rgba(0,0,0,.45)}}
+.karta.swiec{box-shadow:0 0 0 2px var(--zloto2),0 0 34px rgba(255,223,143,.85)!important;border-color:var(--zloto2)}
+/* podgląd dokumentu */
+#podglad{position:absolute;z-index:8;width:620px;right:40px;top:132px;border-radius:14px;background:rgba(27,25,21,.95);border:2px solid var(--red);
+  box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 60px rgba(229,100,91,.25);padding:14px;opacity:0;transform:translateX(120px) rotate(3deg) scale(.9);
+  transition:transform .75s cubic-bezier(.2,.9,.25,1.15),opacity .5s;pointer-events:none}
+#podglad.on{opacity:1;transform:none}
+#podglad img{width:100%;max-height:400px;object-fit:contain;border-radius:8px;display:block;background:#000}
+#podglad .wow{font-family:var(--serif);font-size:23px;line-height:1.25;color:var(--zloto2);margin:12px 2px 2px;font-weight:600;text-wrap:balance}
+#podglad .rodz{display:inline-block;margin:10px 0 6px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#fff;background:var(--red2);padding:3px 9px;border-radius:10px;font-weight:700}
+#podglad .pod{font-size:14px;line-height:1.4;color:var(--krem);max-height:120px;overflow:hidden}
+/* taśma */
+#tasma{position:absolute;left:40px;right:40px;justify-content:flex-start;bottom:14px;height:74px;display:flex;gap:8px;align-items:flex-end;overflow:hidden;z-index:4}
+#tasma .m{height:58px;width:78px;object-fit:cover;border-radius:6px;border:1px solid rgba(243,201,105,.45);box-shadow:0 4px 12px rgba(0,0,0,.5);opacity:0;transform:translateY(20px);transition:all .5s;flex:none}
+#tasma .m.on{opacity:.9;transform:none}
+#tasma .sep{flex:none;align-self:center;font-family:var(--serif);color:var(--zloto);font-size:18px;padding:0 4px;opacity:.8}
+/* intro i finał */
+.ekran{position:absolute;inset:0;z-index:20;background:radial-gradient(ellipse at center,rgba(16,14,10,.92) 0%,rgba(16,14,10,.75) 45%,rgba(16,14,10,0) 80%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity 1s}
+.ekran h1{font-family:var(--serif);font-size:96px;font-weight:700;color:var(--zloto);text-shadow:0 0 40px rgba(243,201,105,.45);letter-spacing:1px}
+.ekran p{font-size:22px;color:var(--szary);margin-top:10px}
+.ekran .duze{font-family:var(--serif);font-size:58px;color:var(--krem);margin-top:24px;line-height:1.25}
+.ekran .duze b{color:var(--zloto)}
+.przycisk{margin-top:42px;cursor:pointer;font:600 18px system-ui,sans-serif;color:#2a1a00;background:linear-gradient(135deg,var(--zloto2),#d99b2b);border:0;border-radius:40px;padding:16px 38px;box-shadow:0 0 30px rgba(243,201,105,.5)}
+#plansza{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .7s}
+#plansza .a{font-size:15px;letter-spacing:6px;text-transform:uppercase;color:var(--szary)}
+#plansza .b{font-family:var(--serif);font-size:84px;font-weight:700;color:var(--zloto);line-height:1.08;max-width:1400px;text-align:center;margin-top:14px;text-wrap:balance;text-shadow:0 0 50px rgba(243,201,105,.5)}
+#plansza .c{font-family:var(--serif);font-size:34px;color:var(--krem);margin-top:22px;font-style:italic;max-width:1200px;text-align:center}
+/* sterowanie */
+#ster{position:fixed;right:14px;top:50%;transform:translateY(-50%);flex-direction:column;z-index:30;display:flex;gap:10px;align-items:center;background:rgba(16,14,10,.8);
+  border:1px solid rgba(243,201,105,.3);border-radius:30px;padding:7px 14px;backdrop-filter:blur(6px);opacity:.25;transition:opacity .3s}
+#ster:hover{opacity:1}
+#ster button{background:none;border:0;color:var(--krem);font-size:16px;cursor:pointer;padding:4px 8px;border-radius:8px}
+#ster button:hover{background:rgba(243,201,105,.15)}
+#ster .dz{width:12px;height:12px;border-radius:50%;background:#3a4766;cursor:pointer;border:0;padding:0}
+#ster .dz.akt{background:var(--zloto);box-shadow:0 0 10px var(--zloto)}
+#ster .dz.min{background:#a68a4a}
+#ster span{font-size:12px;color:var(--szary);min-width:30px;text-align:center}
+
+/* lupa */
+#podglad.on{pointer-events:auto;cursor:zoom-in}
+#podglad.on:hover{border-color:var(--zloto2);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(243,201,105,.35)}
+#podglad .lupka{position:absolute;right:22px;top:22px;background:rgba(16,14,10,.8);color:var(--zloto);border:1px solid rgba(243,201,105,.5);border-radius:16px;font-size:12px;padding:4px 10px}
+#tasma .m{cursor:zoom-in;pointer-events:auto}
+#tasma .m:hover{opacity:1;transform:translateY(-4px);border-color:var(--zloto2)}
+#lupa{position:fixed;inset:0;z-index:100;background:rgba(10,9,6,.95);display:none;flex-direction:column;backdrop-filter:blur(4px)}
+#lupa.on{display:flex;animation:lupaIn .35s ease-out}
+@keyframes lupaIn{from{opacity:0}to{opacity:1}}
+#lupa .obszar{flex:1;position:relative;overflow:hidden;cursor:grab;touch-action:none}
+#lupa .obszar.ciagnie{cursor:grabbing}
+#lupa img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;box-shadow:0 20px 60px rgba(0,0,0,.6);border-radius:4px}
+#lupa .dol{padding:14px 26px 18px;background:linear-gradient(0deg,rgba(16,14,10,.98),rgba(16,14,10,.85));border-top:1px solid rgba(243,201,105,.35);display:flex;gap:18px;align-items:flex-start}
+#lupa .dol .rodz{flex:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#fff;background:var(--red2);padding:3px 9px;border-radius:10px;font-weight:700;margin-top:3px}
+#lupa .dol .wow{font-family:var(--serif);font-size:21px;color:var(--zloto2);margin-bottom:4px}
+#lupa .dol .pod{font-size:16px;line-height:1.5;color:var(--krem);flex:1}
+#lupa .dol .kto{font-size:13px;color:var(--szary);margin-top:6px}
+#lupa .przyc{position:absolute;right:18px;top:16px;display:flex;gap:8px;z-index:2}
+#lupa .przyc button{width:44px;height:44px;border-radius:22px;border:1px solid rgba(243,201,105,.5);background:rgba(16,14,10,.85);color:var(--krem);font-size:20px;cursor:pointer}
+#lupa .przyc button:hover{background:rgba(243,201,105,.2)}
+#lupa .wsk{position:absolute;left:18px;top:18px;font-size:12px;color:var(--szary);background:rgba(16,14,10,.7);padding:6px 12px;border-radius:14px;z-index:2}
+
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:30px;font-weight:600;color:var(--krem)}
+.logo i{width:26px;height:26px;border:5px solid var(--red);display:inline-block}
+.logo .tag{font:500 13px system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--szary);margin-left:6px}
+#znak{position:absolute;right:44px;bottom:104px;z-index:5;opacity:.0;transition:opacity 1s}
+#znak .logo{font-size:22px} #znak .logo i{width:18px;height:18px;border-width:4px} #znak .logo .tag{font-size:11px}
+.ekran h1{font-size:78px;max-width:1300px;line-height:1.1;text-wrap:balance}
+.ekran .logo{margin-bottom:46px;font-size:38px}
+.ekran p.maly{font-size:14px;color:var(--szary);margin-top:22px;max-width:900px;line-height:1.5}
+.ekran .statystyki{display:flex;gap:46px;margin-top:34px}
+.ekran .statystyki div{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--szary)}
+.ekran .statystyki b{display:block;font-family:var(--serif);font-size:64px;color:var(--krem);letter-spacing:0;line-height:1.05}
+.ekran .dop{font-family:var(--serif);font-size:25px;color:var(--krem);margin-top:26px;line-height:1.5}
+.ekran .dop em{color:var(--zloto2);font-style:normal}
+.przyciski{display:flex;gap:16px;align-items:center;margin-top:36px}
+.przyciski .przycisk{margin-top:0;text-decoration:none;display:inline-block}
+.przycisk.cta{background:var(--red2);color:#fff;box-shadow:0 0 34px rgba(229,100,91,.45)}
+.przycisk.duch{background:none;color:var(--krem);border:1px solid rgba(246,241,231,.4);box-shadow:none}
+.obroc{display:none}
+@media (orientation:portrait) and (max-width:820px){.obroc{display:block;color:var(--zloto2)!important;font-size:22px!important}}
+
+/* analiza dokumentu krok po kroku */
+#analiza{position:absolute;inset:0;z-index:14;background:#0e0c09;opacity:0;pointer-events:none;transition:opacity .7s}
+#analiza.on{opacity:1;pointer-events:auto}
+#analiza .tyt{position:absolute;left:40px;top:34px;font-family:var(--serif);font-size:34px;color:var(--zloto);font-weight:700}
+#analiza .tyt small{display:block;font:500 14px system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--szary);margin-top:6px}
+#analiza .okno{position:absolute;left:40px;top:120px;width:1080px;height:800px;overflow:hidden;border-radius:10px;background:#0b0a08;border:1px solid rgba(246,241,231,.15)}
+#analiza .warstwa{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1.15s cubic-bezier(.65,.02,.25,1)}
+#analiza .warstwa img{display:block;filter:contrast(1.08)}
+#analiza .ramka{position:absolute;border:3px solid var(--red);border-radius:3px;box-shadow:0 0 0 2000px rgba(0,0,0,.0);transition:opacity .5s,border-color .5s}
+#analiza .ramka.akt{box-shadow:0 0 0 4000px rgba(8,7,5,.55),0 0 22px rgba(229,100,91,.8);animation:ramkaIn .6s ease-out}
+#analiza .ramka.stara{border-color:rgba(229,100,91,.55);box-shadow:none}
+@keyframes ramkaIn{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:none}}
+#analiza .karta2{position:absolute;left:1150px;top:120px;width:520px;height:800px;display:flex;flex-direction:column;gap:16px}
+#analiza .rub{font:600 14px system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--red)}
+#analiza .nr{font:500 14px system-ui,sans-serif;color:var(--szary)}
+#analiza .et{font:500 12px system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--szary);margin-bottom:4px}
+#analiza .lat{font-family:var(--serif);font-style:italic;font-size:31px;line-height:1.3;color:var(--krem);min-height:82px}
+#analiza .lat .kursor{display:inline-block;width:2px;height:1em;background:var(--zloto2);margin-left:3px;vertical-align:-3px;animation:migaj .8s steps(2) infinite}
+#analiza .lat s{text-decoration-color:var(--red);text-decoration-thickness:3px}
+@keyframes migaj{50%{opacity:0}}
+#analiza .odczyt{font-family:var(--serif);font-size:38px;line-height:1.2;color:var(--zloto2);font-weight:700;opacity:0;transform:translateY(10px);transition:all .6s}
+#analiza .odczyt.on{opacity:1;transform:none}
+#analiza .uwaga{font-size:18px;line-height:1.5;color:var(--krem);opacity:0;transition:opacity .6s;border-left:3px solid var(--red);padding-left:14px}
+#analiza .uwaga.on{opacity:.92}
+#analiza .kropki2{display:flex;gap:7px;margin-top:auto}
+#analiza .kropki2 i{width:26px;height:5px;border-radius:3px;background:#3d382e}
+#analiza .kropki2 i.zr{background:var(--red)}
+#analiza .pomin{position:absolute;right:44px;top:40px;background:none;border:1px solid rgba(246,241,231,.35);color:var(--krem);border-radius:20px;padding:8px 18px;font:500 15px system-ui,sans-serif;cursor:pointer}
+#analiza .pomin:hover{background:rgba(246,241,231,.1)}
+
+/* ===== tryb telefonu: teksty poza skalowaną sceną, kamera po drzewie ===== */
+#hud{position:fixed;inset:0;z-index:2;pointer-events:none;display:none}
+body.tel #hud{display:block}
+body.tel #scena-wrap{display:block}
+body.tel #scena{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+body.tel .karta .im{font-size:20px;max-height:44px;line-height:1.08}
+body.tel .karta .op{display:none}
+body.tel .karta.proband .im{margin-top:14px}
+body.tel .karta .znacznik{font-size:14px;bottom:-14px}
+body.tel .karta .dok{font-size:15px;height:28px;min-width:28px;border-radius:14px}
+body.tel #tasma, body.tel #znak{display:none}
+body.tel #naglowek{position:absolute;left:12px;right:12px;top:8px;height:auto;display:block}
+body.tel #dzien-info .nr{font-size:15px;letter-spacing:0}
+body.tel #dzien-info .tyt{font-size:12.5px;line-height:1.3;max-width:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.tel #liczniki{gap:16px;justify-content:flex-start;text-align:left;margin-top:5px}
+body.tel .licznik .w{font-size:17px}
+body.tel .licznik .e{font-size:8.5px;letter-spacing:1px;margin-top:1px}
+body.tel #podglad{left:8px!important;right:8px!important;top:auto;bottom:58px;width:auto;padding:8px;max-height:calc(56vh - 58px);display:flex;flex-direction:column;border-radius:12px;overflow:hidden}
+body.tel #podglad img{max-height:24vh;flex:none}
+body.tel #podglad .wow{font-size:16px;margin:8px 2px 0;flex:none}
+body.tel #podglad .rodz{font-size:9.5px;letter-spacing:1.5px;margin:6px 0 4px;align-self:flex-start;flex:none}
+body.tel #podglad .pod{font-size:12.5px;line-height:1.38;max-height:none;min-height:0;overflow:hidden}
+body.tel #podglad .lupka{right:14px;top:14px;font-size:10.5px;padding:3px 8px}
+body.tel #plansza{padding:0 18px}
+body.tel #plansza .a{font-size:10.5px;letter-spacing:3px;text-align:center}
+body.tel #plansza .b{font-size:30px;max-width:94vw}
+body.tel #plansza .c{font-size:16px;max-width:92vw;margin-top:12px}
+body.tel .ekran{pointer-events:auto;padding:22px 18px 72px;justify-content:safe center;overflow-y:auto;background:radial-gradient(ellipse at center,rgba(16,14,10,.96) 0%,rgba(16,14,10,.88) 60%,rgba(16,14,10,.7) 100%)}
+body.tel .ekran .logo{font-size:22px;margin-bottom:16px;gap:9px} body.tel .ekran .logo i{width:18px;height:18px;border-width:4px}
+body.tel .ekran .logo .tag{font-size:9px;letter-spacing:1.5px}
+body.tel .ekran h1{font-size:30px;max-width:94vw}
+body.tel .ekran p{font-size:15px;margin-top:10px;max-width:92vw;line-height:1.4}
+body.tel .ekran p.maly{font-size:11.5px;margin-top:14px}
+body.tel .przycisk{font-size:15px;padding:12px 22px;margin-top:22px}
+body.tel .przyciski{flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+body.tel .ekran .statystyki{gap:18px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+body.tel .ekran .statystyki div{font-size:9px;letter-spacing:1px}
+body.tel .ekran .statystyki b{font-size:30px}
+body.tel .ekran .dop{font-size:15px;margin-top:12px}
+body.tel .obroc{display:none!important}
+body.tel #analiza{position:absolute;inset:0}
+body.tel #analiza .tyt{left:12px;top:10px;right:130px;font-size:18px}
+body.tel #analiza .tyt small{font-size:9.5px;letter-spacing:1px;margin-top:2px}
+body.tel #analiza .pomin{right:10px;top:10px;font-size:12px;padding:6px 12px}
+body.tel #analiza .okno{left:8px;right:8px;top:58px;width:auto;height:44vh}
+body.tel #analiza .karta2{left:14px;right:14px;top:calc(58px + 44vh + 12px);bottom:58px;width:auto;height:auto;gap:8px;overflow:hidden}
+body.tel #analiza .rub, body.tel #analiza .nr{font-size:11px}
+body.tel #analiza .et{font-size:9.5px;margin-bottom:2px}
+body.tel #analiza .lat{font-size:17px;min-height:0}
+body.tel #analiza .odczyt{font-size:20px}
+body.tel #analiza .uwaga{font-size:13px;line-height:1.45;padding-left:10px}
+body.tel #analiza .kropki2 i{width:16px;height:4px}
+body.tel #ster{top:auto;bottom:8px;right:auto;left:50%;transform:translateX(-50%);flex-direction:row;padding:3px 10px;gap:2px;opacity:.9}
+body.tel #ster button{font-size:16px;padding:6px 8px}
+body.tel #kropki{display:none!important}
+body.tel #lupa .wsk{display:none}
+body.tel #lupa .przyc{right:10px;top:10px;gap:6px}
+body.tel #lupa .przyc button{width:40px;height:40px;font-size:18px}
+body.tel #lupa .dol{flex-direction:column;gap:6px;padding:10px 14px 14px;max-height:40vh;overflow:auto}
+body.tel #lupa .dol .wow{font-size:16px}
+body.tel #lupa .dol .pod{font-size:13.5px;line-height:1.45}
+body.tel #lupa .dol .kto{font-size:11.5px}
+@media (orientation:landscape){
+  body.tel #naglowek{right:calc(48vw + 18px)}
+  body.tel #dzien-info .tyt{-webkit-line-clamp:1}
+  body.tel #podglad{left:auto!important;right:8px!important;top:8px;bottom:58px;width:47vw;max-height:none}
+  body.tel #podglad img{max-height:44vh}
+  body.tel #podglad .wow{font-size:15px}
+  body.tel #podglad .pod{font-size:12px}
+  body.tel .ekran h1{font-size:26px}
+  body.tel .ekran .logo{margin-bottom:8px}
+  body.tel .ekran p{font-size:14px}
+  body.tel #plansza .b{font-size:26px}
+  body.tel #analiza .okno{right:auto;width:55vw;top:48px;bottom:58px;height:auto}
+  body.tel #analiza .karta2{left:calc(55vw + 22px);right:12px;top:48px;bottom:58px}
+  body.tel #analiza .lat{font-size:14px}
+  body.tel #analiza .odczyt{font-size:16px}
+  body.tel #analiza .uwaga{font-size:12px}
+}
+</style>
+</head>
+<body>
+<canvas id="czastki"></canvas>
+<div id="scena-wrap"><div id="scena">
+  <svg id="linie" viewBox="0 0 1760 1000"></svg>
+  <div id="karty"></div>
+  <svg id="promienie" viewBox="0 0 1760 1000">
+    <defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#ffdf8f" stop-opacity=".1"/><stop offset="1" stop-color="#ffdf8f" stop-opacity="1"/></linearGradient></defs>
+  </svg>
+  <div id="naglowek">
+    <div id="dzien-info"><div class="nr"></div><div class="tyt"></div></div>
+    <div id="liczniki">
+      <div class="licznik"><div class="w" id="l-osoby">0</div><div class="e">osób</div></div>
+      <div class="licznik"><div class="w" id="l-pok">0</div><div class="e">pokoleń</div></div>
+      <div class="licznik"><div class="w" id="l-dok">0</div><div class="e">dokumentów</div></div>
+      <div class="licznik"><div class="w" id="l-rok">–</div><div class="e">najdalej: rok</div></div>
+    </div>
+  </div>
+  <div id="podglad"><img alt=""><div class="lupka">🔍 kliknij, aby powiększyć</div><div class="wow"></div><div class="rodz"></div><div class="pod"></div></div>
+  <div id="tasma"></div>
+  <div id="analiza">
+    <div class="tyt">Jak czytamy taki akt<small>słowo po słowie · rubryka po rubryce</small></div>
+    <button class="pomin" id="pomin">Pomiń analizę ⏭</button>
+    <div class="okno"><div class="warstwa"><img alt="Akt ślubu, Busk 1899"></div></div>
+    <div class="karta2">
+      <div><span class="rub"></span> <span class="nr"></span></div>
+      <div><div class="et">W księdze</div><div class="lat"></div></div>
+      <div><div class="et">Czytamy</div><div class="odczyt"></div></div>
+      <div class="uwaga"></div>
+      <div class="kropki2"></div>
+    </div>
+  </div>
+  <div id="plansza"><div class="a"></div><div class="b"></div><div class="c"></div></div>
+  <div id="znak"><div class="logo"><i></i>Rodzinnie<span class="tag">poszukiwanie przodków</span></div></div>
+  <div class="ekran" id="intro">
+    <a class="logo" href="/" style="text-decoration:none"><i></i>Rodzinnie<span class="tag">poszukiwanie przodków</span></a>
+    <p style="font:600 15px system-ui,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:16px">Odcinek 2</p><h1>„Urodzony w&nbsp;Austryi”</h1>
+    <p>Zaczynamy od jednego aktu ślubu z 1911 roku spod Kielc. Zobacz, dokąd zaprowadziły księgi.</p>
+    <button class="przycisk" id="start">▶&nbsp; Odtwórz · ok. 4 minuty, z muzyką</button>
+    <p class="maly">Prawdziwe poszukiwania, prawdziwe dokumenty. Osoby żyjące są ukryte.</p>
+    <p class="maly obroc">📱 Na telefonie obróć ekran poziomo – drzewo jest szerokie.</p>
+  </div>
+  <div class="ekran" id="final" style="opacity:0;pointer-events:none">
+    <div class="logo"><i></i>Rodzinnie<span class="tag">poszukiwanie przodków</span></div>
+    <h1>Od Huciska do Austrii</h1>
+    <div class="statystyki" id="final-tekst"></div>
+    <div class="dop">dwa języki: polski i rosyjski · dwa kalendarze · jedna epidemia<br><em>Gdzie w Austrii urodził się Piotr – to wciąż pytanie otwarte. W raporcie tak właśnie je zapisujemy.</em></div>
+    <div class="przyciski"><a class="przycisk cta" id="cta" href="/#kontakt">Sprawdź, co da się znaleźć o Twojej rodzinie&nbsp;→</a><button class="przycisk duch" id="znowu">↺&nbsp; Jeszcze raz</button><a class="przycisk duch" href="/akt-po-akcie.html">Odcinek 1&nbsp;→</a></div>
+    <p class="maly">Pierwsza rozmowa jest bezpłatna. Płacisz za kwerendę, nie za obietnice: raport pokazuje także to, czego w księgach nie ma.<br>Skany: Archiwum Państwowe w Kielcach (księgi parafii Strawczyn i Piekoszów, tabela likwidacyjna wsi Hucisko), udostępnione przez Polskie Towarzystwo Genealogiczne (Skanoteka) i Szukaj w Archiwach.</p>
+  </div>
+</div></div>
+<div id="hud"></div>
+<div id="lupa">
+  <div class="obszar"><img alt="">
+    <div class="wsk">kółko myszy / dwuklik – powiększ · przeciągnij – przesuń · Esc – zamknij</div>
+    <div class="przyc"><button data-z="-" title="Pomniejsz">−</button><button data-z="+" title="Powiększ">+</button><button data-z="0" title="Dopasuj">⤢</button><button data-z="x" title="Zamknij (Esc)">✕</button></div>
+  </div>
+  <div class="dol"><div class="rodz"></div><div><div class="wow"></div><div class="pod"></div><div class="kto"></div></div></div>
+</div>
+<div id="ster">
+  <a href="/" title="Strona główna rodzinnie.org" style="color:var(--krem);text-decoration:none;font-size:17px;padding:4px 8px">⌂</a>
+  <button id="b-wstecz" title="Poprzedni krok">⏮</button>
+  <button id="b-pauza" title="Pauza">⏸</button>
+  <button id="b-dalej" title="Następny krok">⏭</button>
+  <div id="kropki" style="display:flex;flex-direction:column;gap:7px;margin:6px 0"></div>
+  <button id="b-tempo" title="Tempo">1×</button>
+  <button id="b-dzwiek" title="Muzyka">🔊</button>
+</div>
+<script>
+const DNI = [{"nad": "Punkt wyjścia", "tytul": "Akt po rosyjsku, imiona po polsku", "lead": "Strawczyn pod Kielcami, styczeń 1911. Od tego aktu zaczyna się droga w głąb.", "rok": 1911, "osoby": [{"id": "dzis", "r": 5, "c": 4.3, "imie": "Rodzina dziś", "opis": "osoby żyjące – ukryte", "plec": "n", "hip": true, "potw": false, "n": 0}, {"id": "wincenty", "r": 4, "c": 2.6, "imie": "Wincenty Jas", "opis": "ur. XII 1875, Strawczyn<br>zm. 1923, Hucisko", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "marianna", "r": 4, "c": 6.0, "imie": "Marianna z d. Felcman", "opis": "ur. 19.08.1893, Trupień<br>zm. 1968, Hucisko", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "jakub", "r": 3, "c": 1.6, "imie": "Jakub Jas", "opis": "ok. 1846 – Wigilia 1901<br>rolnik w Hucisku", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "aniela", "r": 3, "c": 2.6, "imie": "Aniela z d. Panczyk", "opis": "ur. 4.01.1853, Strawczyn", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "jozef", "r": 3, "c": 5.5, "imie": "Józef Felcman", "opis": "1864–1937, Trupień", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "klara", "r": 3, "c": 6.5, "imie": "Klara z d. Miśkiewicz", "opis": "1865–1926, z Promnika", "plec": "k", "hip": false, "potw": false, "n": 1}], "od_razu": ["dzis", "wincenty", "marianna"], "rodziny": [["wincenty", "marianna", "dzis"], ["jakub", "aniela", "wincenty"], ["jozef", "klara", "marianna"]], "dokumenty": [{"plik": "slub1911", "rodzaj": "akt", "osoby": ["wincenty", "marianna", "jakub", "aniela", "jozef", "klara"], "wow": "W Królestwie Polskim metryki pisano wtedy po rosyjsku. Imiona i nazwiska ksiądz dopisał w nawiasach po polsku.", "podpis": "Strawczyn, 30 stycznia 1911 r.: Wincenty Jas, syn Jakuba i Anieli z Panczyków, z Huciska, i Marianna Felcman, córka Józefa i Klary z Miszkiewiczów, z Trupienia. Jeden akt – i od razu cztery osoby pokolenie wyżej.", "ms": 3400, "img": "img/akt-po-akcie/j-slub1911.jpg", "mini": "img/akt-po-akcie/j-slub1911-m.jpg", "w": 1760, "h": 1650}]}, {"nad": "Akt urodzenia", "tytul": "Dwóch Wincentych", "lead": "Wincenty urodził się w grudniu 1875 r. Ale nie był pierwszym Wincentym w tej rodzinie.", "rok": 1870, "osoby": [{"id": "dzis", "r": 5, "c": 4.3, "imie": "Rodzina dziś", "opis": "osoby żyjące – ukryte", "plec": "n", "hip": true, "potw": false, "n": 0}, {"id": "wincenty", "r": 4, "c": 2.6, "imie": "Wincenty Jas", "opis": "ur. XII 1875, Strawczyn<br>zm. 1923, Hucisko", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "marianna", "r": 4, "c": 6.0, "imie": "Marianna z d. Felcman", "opis": "ur. 19.08.1893, Trupień<br>zm. 1968, Hucisko", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "jakub", "r": 3, "c": 1.6, "imie": "Jakub Jas", "opis": "ok. 1846 – Wigilia 1901<br>rolnik w Hucisku", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "aniela", "r": 3, "c": 2.6, "imie": "Aniela z d. Panczyk", "opis": "ur. 4.01.1853, Strawczyn", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "jozef", "r": 3, "c": 5.5, "imie": "Józef Felcman", "opis": "1864–1937, Trupień", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "klara", "r": 3, "c": 6.5, "imie": "Klara z d. Miśkiewicz", "opis": "1865–1926, z Promnika", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "augustyn", "r": 2, "c": 0.0, "imie": "Augustyn Jas", "opis": "1823–1887<br>osada nr 1 w Hucisku", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "jadwiga", "r": 2, "c": 1.0, "imie": "Jadwiga z d. Wawrzeńczyk", "opis": "żyła w 1887 r.", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "walentyp", "r": 2, "c": 2.3, "imie": "Walenty Pańczyk", "opis": "1826–1901, Strawczyn", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "franciszkam", "r": 2, "c": 3.3, "imie": "Franciszka z d. Mzik", "opis": "1831–1889<br>z rodziny kowali", "plec": "k", "hip": false, "potw": false, "n": 1}], "od_razu": [], "rodziny": [["wincenty", "marianna", "dzis"], ["jakub", "aniela", "wincenty"], ["jozef", "klara", "marianna"], ["augustyn", "jadwiga", "jakub"], ["walentyp", "franciszkam", "aniela"]], "dokumenty": [{"plik": "winc1873", "rodzaj": "akt", "osoby": ["jakub", "aniela"], "wow": "Jesień 1873: Jakub i Aniela chrzczą syna Wincentego. Data jest podwójna – 27 października i 8 listopada.", "podpis": "Akt 68/1873 po rosyjsku. W zaborze rosyjskim pisano obie daty: według kalendarza juliańskiego i gregoriańskiego, różniły się o 12 dni.", "ms": 3000, "img": "img/akt-po-akcie/j-winc1873.jpg", "mini": "img/akt-po-akcie/j-winc1873-m.jpg", "w": 1800, "h": 1187}, {"plik": "zgon1875", "rodzaj": "akt", "osoby": ["jakub", "aniela"], "wow": "Maj 1875: mały Wincenty umiera. Miał półtora roku.", "podpis": "Akt zgonu 38/1875: Wincenty Jas, syn Jakuba i Anieli z Panczyków.", "ms": 2400, "img": "img/akt-po-akcie/j-zgon1875.jpg", "mini": "img/akt-po-akcie/j-zgon1875-m.jpg", "w": 1800, "h": 830}, {"plik": "winc1875", "rodzaj": "akt", "osoby": ["wincenty", "jakub", "aniela"], "wow": "Grudzień 1875: rodzi się kolejny syn. Rodzice dają mu to samo imię.", "podpis": "Akt 79/1875 jest bardzo blady, ale da się odczytać „дано имя Викентій” – nadano imię Wincenty. Chrzestną była Jadwiga Jas, najpewniej babcia.", "ms": 3000, "img": "img/akt-po-akcie/j-winc1875.jpg", "mini": "img/akt-po-akcie/j-winc1875-m.jpg", "w": 1800, "h": 1171}, {"plik": "slub1870", "rodzaj": "akt", "osoby": ["jakub", "aniela", "augustyn", "jadwiga", "walentyp", "franciszkam"], "wow": "Ona miała 17 lat, on 24 – i był już wdowcem.", "podpis": "Strawczyn, 21 lutego 1870 r.: Jakub Jas, syn Augustyna i Jadwigi z Wawrzeńczyków, i Aniela, córka Walentego Panczyka i Franciszki z Metów.", "ms": 2800, "img": "img/akt-po-akcie/j-slub1870.jpg", "mini": "img/akt-po-akcie/j-slub1870-m.jpg", "w": 1800, "h": 900}]}, {"nad": "Ziemia", "tytul": "17 morgów", "lead": "Ile ziemi mieli Jasowie? Odpowiedź jest w tabeli z 1864 roku.", "rok": 1864, "osoby": [{"id": "dzis", "r": 5, "c": 4.3, "imie": "Rodzina dziś", "opis": "osoby żyjące – ukryte", "plec": "n", "hip": true, "potw": false, "n": 0}, {"id": "wincenty", "r": 4, "c": 2.6, "imie": "Wincenty Jas", "opis": "ur. XII 1875, Strawczyn<br>zm. 1923, Hucisko", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "marianna", "r": 4, "c": 6.0, "imie": "Marianna z d. Felcman", "opis": "ur. 19.08.1893, Trupień<br>zm. 1968, Hucisko", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "jakub", "r": 3, "c": 1.6, "imie": "Jakub Jas", "opis": "ok. 1846 – Wigilia 1901<br>rolnik w Hucisku", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "aniela", "r": 3, "c": 2.6, "imie": "Aniela z d. Panczyk", "opis": "ur. 4.01.1853, Strawczyn", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "jozef", "r": 3, "c": 5.5, "imie": "Józef Felcman", "opis": "1864–1937, Trupień", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "klara", "r": 3, "c": 6.5, "imie": "Klara z d. Miśkiewicz", "opis": "1865–1926, z Promnika", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "augustyn", "r": 2, "c": 0.0, "imie": "Augustyn Jas", "opis": "1823–1887<br>osada nr 1 w Hucisku", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "jadwiga", "r": 2, "c": 1.0, "imie": "Jadwiga z d. Wawrzeńczyk", "opis": "żyła w 1887 r.", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "walentyp", "r": 2, "c": 2.3, "imie": "Walenty Pańczyk", "opis": "1826–1901, Strawczyn", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "franciszkam", "r": 2, "c": 3.3, "imie": "Franciszka z d. Mzik", "opis": "1831–1889<br>z rodziny kowali", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "walentyj", "r": 1, "c": 0.0, "imie": "Walenty Jas", "opis": "zm. 1856, Hucisko<br>w 1814 r. – 24 lata", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "franciszkak", "r": 1, "c": 1.0, "imie": "Franciszka z d. Kaniowska", "opis": "czy „z Kwiatkowskich”?<br>zm. 1845", "plec": "k", "hip": true, "potw": false, "n": 1}], "od_razu": [], "rodziny": [["wincenty", "marianna", "dzis"], ["jakub", "aniela", "wincenty"], ["jozef", "klara", "marianna"], ["augustyn", "jadwiga", "jakub"], ["walentyp", "franciszkam", "aniela"], ["walentyj", "franciszkak", "augustyn"]], "dokumenty": [{"plik": "tabela_karta", "rodzaj": "dokument", "osoby": ["augustyn"], "wow": "Uwłaszczenie 1864: chłopi z Huciska dostają ziemię na własność.", "podpis": "Tabela likwidacyjna wsi Hucisko w dobrach Wólka Kłucka, sporządzona po carskim ukazie z 1864 r.", "ms": 2200, "img": "img/akt-po-akcie/j-tabela_karta.jpg", "mini": "img/akt-po-akcie/j-tabela_karta-m.jpg", "w": 1600, "h": 765}, {"plik": "tabela_osada", "rodzaj": "dokument", "osoby": ["augustyn"], "wow": "Osada nr 1 – Augustyn Jas: 17 morgów, prawie 10 hektarów.", "podpis": "Siedlisko, rola i łąki. Czerwonym atramentem dopisano wynik pomiaru z 1873 r.: 17 morgów i 188 prętów. Po raz pierwszy wiadomo, ile ziemi mieli Jasowie.", "ms": 3200, "img": "img/akt-po-akcie/j-tabela_osada.jpg", "mini": "img/akt-po-akcie/j-tabela_osada-m.jpg", "w": 1658, "h": 673}, {"plik": "zgon1887", "rodzaj": "akt", "osoby": ["augustyn", "jadwiga", "walentyj", "franciszkak"], "wow": "Akt zgonu podaje rodziców Augustyna – kolejne pokolenie.", "podpis": "Hucisko, 26 kwietnia 1887 r.: Augustyn Jas, syn Walentego i Franciszki z Kaniowskich, pozostawił żonę Jadwigę. Wiek w akcie – 67 lat – jest zawyżony: Augustyn urodził się w 1823 r.", "ms": 3000, "img": "img/akt-po-akcie/j-zgon1887.jpg", "mini": "img/akt-po-akcie/j-zgon1887-m.jpg", "w": 1800, "h": 945}]}, {"nad": "Druga linia", "tytul": "Rodzina kowali", "lead": "Matka Anieli pochodziła z kowali z Drabowa.", "rok": 1831, "osoby": [{"id": "dzis", "r": 5, "c": 4.3, "imie": "Rodzina dziś", "opis": "osoby żyjące – ukryte", "plec": "n", "hip": true, "potw": false, "n": 0}, {"id": "wincenty", "r": 4, "c": 2.6, "imie": "Wincenty Jas", "opis": "ur. XII 1875, Strawczyn<br>zm. 1923, Hucisko", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "marianna", "r": 4, "c": 6.0, "imie": "Marianna z d. Felcman", "opis": "ur. 19.08.1893, Trupień<br>zm. 1968, Hucisko", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "jakub", "r": 3, "c": 1.6, "imie": "Jakub Jas", "opis": "ok. 1846 – Wigilia 1901<br>rolnik w Hucisku", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "aniela", "r": 3, "c": 2.6, "imie": "Aniela z d. Panczyk", "opis": "ur. 4.01.1853, Strawczyn", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "jozef", "r": 3, "c": 5.5, "imie": "Józef Felcman", "opis": "1864–1937, Trupień", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "klara", "r": 3, "c": 6.5, "imie": "Klara z d. Miśkiewicz", "opis": "1865–1926, z Promnika", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "augustyn", "r": 2, "c": 0.0, "imie": "Augustyn Jas", "opis": "1823–1887<br>osada nr 1 w Hucisku", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "jadwiga", "r": 2, "c": 1.0, "imie": "Jadwiga z d. Wawrzeńczyk", "opis": "żyła w 1887 r.", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "walentyp", "r": 2, "c": 2.3, "imie": "Walenty Pańczyk", "opis": "1826–1901, Strawczyn", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "franciszkam", "r": 2, "c": 3.3, "imie": "Franciszka z d. Mzik", "opis": "1831–1889<br>z rodziny kowali", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "walentyj", "r": 1, "c": 0.0, "imie": "Walenty Jas", "opis": "zm. 1856, Hucisko<br>w 1814 r. – 24 lata", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "franciszkak", "r": 1, "c": 1.0, "imie": "Franciszka z d. Kaniowska", "opis": "czy „z Kwiatkowskich”?<br>zm. 1845", "plec": "k", "hip": true, "potw": false, "n": 1}, {"id": "janm", "r": 1, "c": 2.4, "imie": "Jan Mzik (Męcik)", "opis": "kowal w Drabowie<br>zm. 1834", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "julianna", "r": 1, "c": 3.4, "imie": "Julianna z d. Pikieta", "opis": "córka kowala<br>zm. 1858", "plec": "k", "hip": false, "potw": false, "n": 1}], "od_razu": [], "rodziny": [["wincenty", "marianna", "dzis"], ["jakub", "aniela", "wincenty"], ["jozef", "klara", "marianna"], ["augustyn", "jadwiga", "jakub"], ["walentyp", "franciszkam", "aniela"], ["walentyj", "franciszkak", "augustyn"], ["janm", "julianna", "franciszkam"]], "dokumenty": [{"plik": "aniela1853", "rodzaj": "akt", "osoby": ["aniela", "walentyp", "franciszkam"], "wow": "Akt po polsku: Walenty Pańczyk, rolnik ze Strawczyna, 27 lat, i Franciszka z Metów.", "podpis": "Strawczyn, 4 stycznia 1853 r.: chrzest Anieli, urodzonej tego dnia o ósmej rano. Świadkami byli Józef Wawrzeńczyk i Ludwik Jas.", "ms": 2600, "img": "img/akt-po-akcie/j-aniela1853.jpg", "mini": "img/akt-po-akcie/j-aniela1853-m.jpg", "w": 1800, "h": 1489}, {"plik": "slub1848", "rodzaj": "akt", "osoby": ["franciszkam", "janm", "julianna"], "wow": "„Męcikówna”, 18 lat – córka zmarłego Jana i Julianny z Pichetów.", "podpis": "Ślub 10 lipca 1848 r.: Walenty Pańczyk, wdowiec, i Franciszka. To samo nazwisko w różnych aktach: Męcik, Mzik, Met, Mett.", "ms": 2800, "img": "img/akt-po-akcie/j-slub1848.jpg", "mini": "img/akt-po-akcie/j-slub1848-m.jpg", "w": 1800, "h": 712}, {"plik": "mzik1831", "rodzaj": "akt", "osoby": ["franciszkam", "janm", "julianna"], "wow": "Jan Mzik – „fryszer”, czyli robotnik w kuźni, potem kowal w Drabowie.", "podpis": "Strawczyn, 20 marca 1831 r.: chrzest Franciszki, urodzonej 16 marca w Drabowie, córki Jana Mzika i Julianny z Piketów. Julianna też była córką kowala.", "ms": 3000, "img": "img/akt-po-akcie/j-mzik1831.jpg", "mini": "img/akt-po-akcie/j-mzik1831-m.jpg", "w": 1800, "h": 966}]}, {"nad": "Najstarsi Jasowie", "tytul": "Kaniowska czy Kwiatkowska?", "lead": "Najstarszy Jas w księgach: Walenty z Huciska.", "rok": 1814, "osoby": [{"id": "dzis", "r": 5, "c": 4.3, "imie": "Rodzina dziś", "opis": "osoby żyjące – ukryte", "plec": "n", "hip": true, "potw": false, "n": 0}, {"id": "wincenty", "r": 4, "c": 2.6, "imie": "Wincenty Jas", "opis": "ur. XII 1875, Strawczyn<br>zm. 1923, Hucisko", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "marianna", "r": 4, "c": 6.0, "imie": "Marianna z d. Felcman", "opis": "ur. 19.08.1893, Trupień<br>zm. 1968, Hucisko", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "jakub", "r": 3, "c": 1.6, "imie": "Jakub Jas", "opis": "ok. 1846 – Wigilia 1901<br>rolnik w Hucisku", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "aniela", "r": 3, "c": 2.6, "imie": "Aniela z d. Panczyk", "opis": "ur. 4.01.1853, Strawczyn", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "jozef", "r": 3, "c": 5.5, "imie": "Józef Felcman", "opis": "1864–1937, Trupień", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "klara", "r": 3, "c": 6.5, "imie": "Klara z d. Miśkiewicz", "opis": "1865–1926, z Promnika", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "augustyn", "r": 2, "c": 0.0, "imie": "Augustyn Jas", "opis": "1823–1887<br>osada nr 1 w Hucisku", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "jadwiga", "r": 2, "c": 1.0, "imie": "Jadwiga z d. Wawrzeńczyk", "opis": "żyła w 1887 r.", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "walentyp", "r": 2, "c": 2.3, "imie": "Walenty Pańczyk", "opis": "1826–1901, Strawczyn", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "franciszkam", "r": 2, "c": 3.3, "imie": "Franciszka z d. Mzik", "opis": "1831–1889<br>z rodziny kowali", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "walentyj", "r": 1, "c": 0.0, "imie": "Walenty Jas", "opis": "zm. 1856, Hucisko<br>w 1814 r. – 24 lata", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "franciszkak", "r": 1, "c": 1.0, "imie": "Franciszka z d. Kaniowska", "opis": "czy „z Kwiatkowskich”?<br>zm. 1845", "plec": "k", "hip": true, "potw": false, "n": 1}, {"id": "janm", "r": 1, "c": 2.4, "imie": "Jan Mzik (Męcik)", "opis": "kowal w Drabowie<br>zm. 1834", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "julianna", "r": 1, "c": 3.4, "imie": "Julianna z d. Pikieta", "opis": "córka kowala<br>zm. 1858", "plec": "k", "hip": false, "potw": false, "n": 1}], "od_razu": [], "rodziny": [["wincenty", "marianna", "dzis"], ["jakub", "aniela", "wincenty"], ["jozef", "klara", "marianna"], ["augustyn", "jadwiga", "jakub"], ["walentyp", "franciszkam", "aniela"], ["walentyj", "franciszkak", "augustyn"], ["janm", "julianna", "franciszkam"]], "dokumenty": [{"plik": "maryanna1814", "rodzaj": "akt", "osoby": ["walentyj", "franciszkak"], "wow": "1814: „Walenty Jas, lat dwadzieścia cztery, rolnik w Wsi Ucisku”. Matka zapisana „z Kwiatkowskich”.", "podpis": "Chrzest córki Maryanny, 26 października 1814 r. W innych aktach Franciszka jest z Kaniowskich. Wiek się zgadza, więc to najpewniej pomyłka pisarza – w raporcie zapisana jako hipoteza.", "ms": 3400, "img": "img/akt-po-akcie/j-maryanna1814.jpg", "mini": "img/akt-po-akcie/j-maryanna1814-m.jpg", "w": 1708, "h": 792}, {"plik": "slub1832", "rodzaj": "akt", "osoby": ["walentyj", "franciszkak"], "wow": "Osiemnaście lat później ta sama Maryanna bierze ślub – „córka Walentego i Franciszki małżonków Jasów”.", "podpis": "Strawczyn, 15 lutego 1832 r.: Maryanna Jasówna, 17 lat, i Józef Cisoski z Huciska. Świadkiem był Stanisław Jas – może brat Walentego.", "ms": 2800, "img": "img/akt-po-akcie/j-slub1832.jpg", "mini": "img/akt-po-akcie/j-slub1832-m.jpg", "w": 1712, "h": 1440}]}, {"nad": "Felcmanowie", "tytul": "Bliźnięta i cholera", "lead": "Druga gałąź: rodzina Marianny z Trupienia.", "rok": 1830, "osoby": [{"id": "dzis", "r": 5, "c": 4.3, "imie": "Rodzina dziś", "opis": "osoby żyjące – ukryte", "plec": "n", "hip": true, "potw": false, "n": 0}, {"id": "wincenty", "r": 4, "c": 2.6, "imie": "Wincenty Jas", "opis": "ur. XII 1875, Strawczyn<br>zm. 1923, Hucisko", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "marianna", "r": 4, "c": 6.0, "imie": "Marianna z d. Felcman", "opis": "ur. 19.08.1893, Trupień<br>zm. 1968, Hucisko", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "jakub", "r": 3, "c": 1.6, "imie": "Jakub Jas", "opis": "ok. 1846 – Wigilia 1901<br>rolnik w Hucisku", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "aniela", "r": 3, "c": 2.6, "imie": "Aniela z d. Panczyk", "opis": "ur. 4.01.1853, Strawczyn", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "jozef", "r": 3, "c": 5.5, "imie": "Józef Felcman", "opis": "1864–1937, Trupień", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "klara", "r": 3, "c": 6.5, "imie": "Klara z d. Miśkiewicz", "opis": "1865–1926, z Promnika", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "augustyn", "r": 2, "c": 0.0, "imie": "Augustyn Jas", "opis": "1823–1887<br>osada nr 1 w Hucisku", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "jadwiga", "r": 2, "c": 1.0, "imie": "Jadwiga z d. Wawrzeńczyk", "opis": "żyła w 1887 r.", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "walentyp", "r": 2, "c": 2.3, "imie": "Walenty Pańczyk", "opis": "1826–1901, Strawczyn", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "franciszkam", "r": 2, "c": 3.3, "imie": "Franciszka z d. Mzik", "opis": "1831–1889<br>z rodziny kowali", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "walentyj", "r": 1, "c": 0.0, "imie": "Walenty Jas", "opis": "zm. 1856, Hucisko<br>w 1814 r. – 24 lata", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "franciszkak", "r": 1, "c": 1.0, "imie": "Franciszka z d. Kaniowska", "opis": "czy „z Kwiatkowskich”?<br>zm. 1845", "plec": "k", "hip": true, "potw": false, "n": 1}, {"id": "janm", "r": 1, "c": 2.4, "imie": "Jan Mzik (Męcik)", "opis": "kowal w Drabowie<br>zm. 1834", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "julianna", "r": 1, "c": 3.4, "imie": "Julianna z d. Pikieta", "opis": "córka kowala<br>zm. 1858", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "bartlomiej", "r": 2, "c": 5.0, "imie": "Bartłomiej Felcman", "opis": "1830–1869<br>bliźniak", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "maryannas", "r": 2, "c": 6.0, "imie": "Maryanna z d. Saładyga", "opis": "1828–1894", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "piotr", "r": 1, "c": 4.9, "imie": "Piotr Felcman („Tezman”)", "opis": "„urodzony w Austryi”<br>zm. 1844", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "franciszkab", "r": 1, "c": 5.9, "imie": "Franciszka z d. Barwińska", "opis": "zm. 8.07.1831<br>cholera", "plec": "k", "hip": false, "potw": false, "n": 1}], "od_razu": [], "rodziny": [["wincenty", "marianna", "dzis"], ["jakub", "aniela", "wincenty"], ["jozef", "klara", "marianna"], ["augustyn", "jadwiga", "jakub"], ["walentyp", "franciszkam", "aniela"], ["bartlomiej", "maryannas", "jozef"], ["walentyj", "franciszkak", "augustyn"], ["janm", "julianna", "franciszkam"], ["piotr", "franciszkab", "bartlomiej"]], "dokumenty": [{"plik": "marianna1893", "rodzaj": "akt", "osoby": ["marianna", "jozef", "klara"], "wow": "Marianna – córka Józefa Felcmana, rolnika z Trupienia, i Klary z Miśkiewiczów.", "podpis": "Strawczyn, akt 63/1893: chrzest Marianny, przyszłej żony Wincentego.", "ms": 2200, "img": "img/akt-po-akcie/j-marianna1893.jpg", "mini": "img/akt-po-akcie/j-marianna1893-m.jpg", "w": 1800, "h": 1313}, {"plik": "jozef1864", "rodzaj": "akt", "osoby": ["jozef", "bartlomiej", "maryannas"], "wow": "Józef – syn Bartłomieja Felcmanna i Maryanny z Saładygów.", "podpis": "Trupień, 11 marca 1864 r.: chrzest Józefa.", "ms": 2200, "img": "img/akt-po-akcie/j-jozef1864.jpg", "mini": "img/akt-po-akcie/j-jozef1864-m.jpg", "w": 1710, "h": 1410}, {"plik": "blizneta1830", "rodzaj": "akt", "osoby": ["bartlomiej", "piotr", "franciszkab"], "wow": "Bliźnięta: Ludwik i Bartłomiej, 24 sierpnia 1830 r.", "podpis": "Piekoszów, akt 67/1830: synowie Piotra „Tezmana”, wyrobnika w Łubnie, i Franciszki z Barwińskich.", "ms": 2600, "img": "img/akt-po-akcie/j-blizneta1830.jpg", "mini": "img/akt-po-akcie/j-blizneta1830-m.jpg", "w": 1800, "h": 900}, {"plik": "cholera1831", "rodzaj": "akt", "osoby": ["franciszkab", "piotr"], "wow": "8 lipca 1831 r. – cholera. Tego dnia umierają Franciszka i dwóch jej synów.", "podpis": "Akt zgonu 66/1831, Łubno: Franciszka, żona Piotra, oraz synowie Augustyn (7 lat) i Ludwik (11 miesięcy). Przeżył bliźniak Bartłomiej. Epidemia cholery szła wtedy przez cały kraj.", "ms": 3400, "img": "img/akt-po-akcie/j-cholera1831.jpg", "mini": "img/akt-po-akcie/j-cholera1831-m.jpg", "w": 1780, "h": 1460}]}, {"nad": "Słowo po słowie", "tytul": "„Urodzony w Austryi”", "lead": "Dwadzieścia cztery dni po cholerze – ślub. Przeczytajmy ten akt słowo po słowie.", "rok": 1831, "osoby": [{"id": "dzis", "r": 5, "c": 4.3, "imie": "Rodzina dziś", "opis": "osoby żyjące – ukryte", "plec": "n", "hip": true, "potw": false, "n": 0}, {"id": "wincenty", "r": 4, "c": 2.6, "imie": "Wincenty Jas", "opis": "ur. XII 1875, Strawczyn<br>zm. 1923, Hucisko", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "marianna", "r": 4, "c": 6.0, "imie": "Marianna z d. Felcman", "opis": "ur. 19.08.1893, Trupień<br>zm. 1968, Hucisko", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "jakub", "r": 3, "c": 1.6, "imie": "Jakub Jas", "opis": "ok. 1846 – Wigilia 1901<br>rolnik w Hucisku", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "aniela", "r": 3, "c": 2.6, "imie": "Aniela z d. Panczyk", "opis": "ur. 4.01.1853, Strawczyn", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "jozef", "r": 3, "c": 5.5, "imie": "Józef Felcman", "opis": "1864–1937, Trupień", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "klara", "r": 3, "c": 6.5, "imie": "Klara z d. Miśkiewicz", "opis": "1865–1926, z Promnika", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "augustyn", "r": 2, "c": 0.0, "imie": "Augustyn Jas", "opis": "1823–1887<br>osada nr 1 w Hucisku", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "jadwiga", "r": 2, "c": 1.0, "imie": "Jadwiga z d. Wawrzeńczyk", "opis": "żyła w 1887 r.", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "walentyp", "r": 2, "c": 2.3, "imie": "Walenty Pańczyk", "opis": "1826–1901, Strawczyn", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "franciszkam", "r": 2, "c": 3.3, "imie": "Franciszka z d. Mzik", "opis": "1831–1889<br>z rodziny kowali", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "walentyj", "r": 1, "c": 0.0, "imie": "Walenty Jas", "opis": "zm. 1856, Hucisko<br>w 1814 r. – 24 lata", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "franciszkak", "r": 1, "c": 1.0, "imie": "Franciszka z d. Kaniowska", "opis": "czy „z Kwiatkowskich”?<br>zm. 1845", "plec": "k", "hip": true, "potw": false, "n": 1}, {"id": "janm", "r": 1, "c": 2.4, "imie": "Jan Mzik (Męcik)", "opis": "kowal w Drabowie<br>zm. 1834", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "julianna", "r": 1, "c": 3.4, "imie": "Julianna z d. Pikieta", "opis": "córka kowala<br>zm. 1858", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "bartlomiej", "r": 2, "c": 5.0, "imie": "Bartłomiej Felcman", "opis": "1830–1869<br>bliźniak", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "maryannas", "r": 2, "c": 6.0, "imie": "Maryanna z d. Saładyga", "opis": "1828–1894", "plec": "k", "hip": false, "potw": false, "n": 1}, {"id": "piotr", "r": 1, "c": 4.9, "imie": "Piotr Felcman („Tezman”)", "opis": "„urodzony w Austryi”<br>zm. 1844", "plec": "m", "hip": false, "potw": false, "n": 1}, {"id": "franciszkab", "r": 1, "c": 5.9, "imie": "Franciszka z d. Barwińska", "opis": "zm. 8.07.1831<br>cholera", "plec": "k", "hip": false, "potw": false, "n": 1}], "od_razu": [], "rodziny": [["wincenty", "marianna", "dzis"], ["jakub", "aniela", "wincenty"], ["jozef", "klara", "marianna"], ["augustyn", "jadwiga", "jakub"], ["walentyp", "franciszkam", "aniela"], ["bartlomiej", "maryannas", "jozef"], ["walentyj", "franciszkak", "augustyn"], ["janm", "julianna", "franciszkam"], ["piotr", "franciszkab", "bartlomiej"]], "dokumenty": [{"plik": "slub1831", "rodzaj": "akt", "osoby": ["piotr"], "wow": "1 sierpnia 1831 r.: wdowiec Piotr żeni się ponownie.", "podpis": "Piekoszów, akt 8/1831. Pan młody: „urodzony w Austryi”.", "ms": 1600, "img": "img/akt-po-akcie/j-slub1831.jpg", "mini": "img/akt-po-akcie/j-slub1831-m.jpg", "w": 1233, "h": 1800, "analiza_img": "img/akt-po-akcie/j-slub1831-analiza.jpg", "analiza_w": 1096, "analiza_h": 1600, "analiza": [{"box": [0, 60, 165, 110], "rub": "Margines", "lat": "Łubno 8.", "odczyt": "wieś Łubno, akt nr 8", "uwaga": "Na marginesie ksiądz zapisywał wieś i numer aktu. Po tym numerze zamawia się odpis w archiwum."}, {"box": [165, 70, 815, 210], "rub": "Data i miejsce", "lat": "Działo się we Wsi Piekoszowie, dnia pierwszego Sierpnia Tysiąc ośmset trzydziestego pierwszego roku, o godzinie drugiey po południu", "odczyt": "Piekoszów, 1 sierpnia 1831 r., godz. 14", "uwaga": "Akt po polsku – w Królestwie Polskim ksiądz był też urzędnikiem stanu cywilnego. Daty i wiek pisano słowami."}, {"box": [165, 265, 830, 190], "rub": "Świadkowie", "lat": "w przytomności Świadków Mikołaja Pytlińskiego lat czterdzieści siedm, i Marka K…a lat trzydzieści sześć maiących, obydwóch włościan w Łubnie zamieszkałych", "odczyt": "świadkowie: Mikołaj Pytliński, 47 lat, i Marek K…a (?), 36 lat – chłopi z Łubna", "uwaga": "Drugiego nazwiska nie da się odczytać pewnie. W raporcie zostaje ze znakiem zapytania – nie zgadujemy."}, {"box": [165, 505, 830, 110], "rub": "Pan młody", "lat": "między Piotrem Tezmanem Wdowcem wyrobnikiem w Łubnie zamieszkałym", "odczyt": "Piotr Tezman, wdowiec, wyrobnik w Łubnie", "uwaga": "Tezman – tak tu zapisano nazwisko, które w następnych pokoleniach brzmi Felcman. W innych aktach: Felsman, Fezman, Feyzman."}, {"box": [165, 600, 830, 115], "rub": "Skąd pochodzi", "lat": "urodzonym w Austryi z Piotra i Anny Tezmanów iuż zmarłych, lat trzydzieści sześć maiącym", "odczyt": "urodzony w Austrii, syn zmarłych Piotra i Anny, 36 lat", "uwaga": "Skąd dokładnie z Austrii – akt nie mówi. To trop na dalsze poszukiwania, a w raporcie pytanie otwarte."}, {"box": [165, 712, 830, 245], "rub": "Panna młoda", "lat": "a Katarzyną Podstawską córką Bonawentury i Katarzyny z Dutków małżonków Podstawskich, urodzoną w Korczynie lat siedemnaście liczącą na Łubnie w służbie zamieszkałą", "odczyt": "Katarzyna Podstawska, 17 lat, z Korczyna, na służbie w Łubnie", "uwaga": "Siedemnastolatka „w służbie” – pracowała u gospodarza w Łubnie. Akt podaje też jej rodziców."}, {"box": [165, 930, 830, 195], "rub": "Zapowiedzi", "lat": "Małżeństwo to poprzedziły trzy Zapowiedzie w dniach siedemnastym, dwudziestym czwartym, i trzydziestym pierwszym Lipca", "odczyt": "zapowiedzi: 17, 24 i 31 lipca 1831 r.", "uwaga": "Pierwsza zapowiedź – 17 lipca. Dziewięć dni wcześniej, 8 lipca, cholera zabrała pierwszą żonę Piotra i dwóch ich synów."}, {"box": [165, 1290, 830, 190], "rub": "Podpisy", "lat": "Akt ten stawaiącym i Świadkom nie umieiącym pisać przeczytany i przez nas podpisany został", "odczyt": "nikt z obecnych nie umiał pisać – podpisał tylko ksiądz", "uwaga": ""}], "analiza_podsumowanie": {"lat": "8 fragmentów – jeden akt po polsku sprzed 195 lat", "odczyt": "pochodzenie z Austrii, dawne brzmienie nazwiska i dramat sprzed 24 dni", "uwaga": "Tak opisujemy każdy dokument w raporcie: zapis, odczyt, tłumaczenie i to, czego nie da się przeczytać na pewno."}}]}];
+const LAT_WSTECZ = 97;
+let najdalej = 9999;
+const [U, ROW, BW, BH, X0, Y0] = [134, 112, 126, 84, 40, 124];
+const PROBANDY=new Set(['dzis']);
+const MIESIACE=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+const $=s=>document.querySelector(s);
+const scena=$('#scena'), kartyEl=$('#karty'), linieEl=$('#linie'), promEl=$('#promienie');
+
+/* ---------- skalowanie sceny ---------- */
+// Na telefonie teksty (nagłówek, podgląd, plansze, ekrany, analiza) wychodzą ze skalowanej sceny do #hud,
+// a scena drzewa działa jak kamera: przybliża osoby, o których właśnie mowa.
+const HUD=$('#hud'), DO_HUD=['#naglowek','#podglad','#analiza','#plansza','#znak','#intro','#final'];
+let TEL=null, fokus=null, fokusDok=false; const S_CZYT=.62;
+function ustawTryb(){const t=innerWidth<900||innerHeight<560; if(t===TEL) return; TEL=t; document.body.classList.toggle('tel',t);
+  const cel=t?HUD:scena; for(const s of DO_HUD) cel.appendChild($(s)); scena.style.transition='none';}
+function obszar(dok){const Wd=innerWidth,H=innerHeight,pion=H>Wd, gora=pion?84:66, dol=56;
+  if(dok) return pion? {x:0,y:gora,w:Wd,h:Math.max(120,H*.44-gora)} : {x:0,y:gora,w:Wd*.53-8,h:H-gora-dol};
+  return {x:0,y:gora,w:Wd,h:H-gora-dol};}
+function kamera(lista,dok=false,nat=false){ fokus=lista; fokusDok=dok; if(!TEL) return;
+  let L=[]; try{ L=(lista||[]).filter(Boolean); if(!L.length) L=Object.values(W).filter(w=>w.vis); }catch(e){ L=[]; }
+  const R=obszar(dok); let x0=0,y0=0,x1=1760,y1=1000;
+  if(L.length){x0=Math.min(...L.map(w=>w.tx))-24; y0=Math.min(...L.map(w=>w.ty))-30; x1=Math.max(...L.map(w=>w.tx))+BW+24; y1=Math.max(...L.map(w=>w.ty))+BH+30;}
+  const s=Math.min(R.w/(x1-x0), R.h/(y1-y0), S_CZYT), tx=R.x+R.w/2-(x0+x1)/2*s, ty=R.y+R.h/2-(y0+y1)/2*s;
+  const t=`translate(${tx}px,${ty}px) scale(${s})`;
+  if(nat){scena.style.transition='none'; scena.style.transform=t; void scena.offsetWidth; scena.style.transition='';} else {scena.style.transition=''; scena.style.transform=t;} }
+function dopasuj(){ ustawTryb(); if(TEL){ kamera(fokus,fokusDok,true); return; }
+  scena.style.transition='none'; scena.style.transform=`scale(${Math.min(innerWidth/1760, innerHeight/1000)})`; }
+addEventListener('resize',dopasuj); dopasuj();
+
+/* ---------- cząstki ---------- */
+const cv=$('#czastki'), cx=cv.getContext('2d'); let CW,CH; const tloP=[], wybuchy=[];
+function rozmiar(){CW=cv.width=innerWidth*devicePixelRatio; CH=cv.height=innerHeight*devicePixelRatio;}
+addEventListener('resize',rozmiar); rozmiar();
+for(let i=0;i<140;i++) tloP.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,v:Math.random()*.00012+.00003,a:Math.random()*Math.PI*2});
+function scenaNaEkran(x,y){const r=scena.getBoundingClientRect(); const s=r.width/1760; return [(r.left+x*s)*devicePixelRatio,(r.top+y*s)*devicePixelRatio, s*devicePixelRatio];}
+function wybuch(x,y,n=34,kol='255,223,143'){const [ex,ey,s]=scenaNaEkran(x,y); for(let i=0;i<n;i++){const k=Math.random()*Math.PI*2, v=(Math.random()*3+1.2)*s; wybuchy.push({x:ex,y:ey,vx:Math.cos(k)*v,vy:Math.sin(k)*v,z:1,r:(Math.random()*2.4+1)*s,kol});}}
+function klatka(t){cx.clearRect(0,0,CW,CH);
+  for(const p of tloP){p.y-=p.v*16; if(p.y<0)p.y=1; const al=.25+.35*Math.sin(t/900+p.a); cx.fillStyle=`rgba(255,223,143,${al*.55})`; cx.beginPath(); cx.arc(p.x*CW,p.y*CH,p.r*devicePixelRatio,0,7); cx.fill();}
+  for(let i=wybuchy.length-1;i>=0;i--){const p=wybuchy[i]; p.x+=p.vx; p.y+=p.vy; p.vx*=.95; p.vy=p.vy*.95+.04; p.z-=.018; if(p.z<=0){wybuchy.splice(i,1);continue}
+    cx.fillStyle=`rgba(${p.kol},${p.z})`; cx.shadowColor=`rgba(${p.kol},1)`; cx.shadowBlur=8; cx.beginPath(); cx.arc(p.x,p.y,p.r*p.z,0,7); cx.fill(); cx.shadowBlur=0;}
+  requestAnimationFrame(klatka);}
+requestAnimationFrame(klatka);
+
+/* ---------- sterowanie czasem ---------- */
+
+/* ---------- muzyka (generowana na żywo, Web Audio) ---------- */
+const MUZ=(()=>{
+  let ctx=null, master, pogl, wysl, napiecie=0, wl=true, timer=null, krok=0, akord=0, nastAkord=0, nastKrok=0;
+  const n=m=>440*Math.pow(2,(m-69)/12);
+  // d-moll: Dm – B – F – C (i–VI–III–VII)
+  const AKORDY=[[50,53,57,62],[46,50,53,58],[41,45,48,53],[48,52,55,60]];
+  const BAS=[38,34,41,36];
+  const DZWONKI=[74,77,79,81,84,86,89,91];
+  function poglos(){const c=ctx.createConvolver(), d=3.8, l=ctx.sampleRate*d, b=ctx.createBuffer(2,l,ctx.sampleRate);
+    for(let k=0;k<2;k++){const x=b.getChannelData(k); for(let i=0;i<l;i++) x[i]=(Math.random()*2-1)*Math.pow(1-i/l,2.6);} c.buffer=b; return c;}
+  function init(){ if(ctx) return; ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const komp=ctx.createDynamicsCompressor(); komp.threshold.value=-18; komp.ratio.value=3;
+    master=ctx.createGain(); master.gain.value=0; master.connect(komp); komp.connect(ctx.destination);
+    pogl=poglos(); wysl=ctx.createGain(); wysl.gain.value=.55; wysl.connect(pogl); pogl.connect(master);
+    master.gain.linearRampToValueAtTime(wl?.55:0, ctx.currentTime+4);
+    nastAkord=ctx.currentTime+.1; nastKrok=ctx.currentTime+.1; timer=setInterval(planuj,100); }
+  function wyjscie(g,ile){g.connect(master); const s=ctx.createGain(); s.gain.value=ile; g.connect(s); s.connect(wysl);}
+  function plama(m,t,d,gl){ // ciepła plama dźwięku
+    for(const det of [-7,0,7]){const o=ctx.createOscillator(); o.type='sawtooth'; o.frequency.value=n(m); o.detune.value=det;
+      const f=ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.setValueAtTime(380,t); f.frequency.linearRampToValueAtTime(700+900*napiecie,t+d*.5); f.frequency.linearRampToValueAtTime(420,t+d); f.Q.value=.7;
+      const g=ctx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(gl,t+2.4); g.gain.setValueAtTime(gl,t+d-2); g.gain.linearRampToValueAtTime(0,t+d+1.5);
+      o.connect(f); f.connect(g); wyjscie(g,.9); o.start(t); o.stop(t+d+1.6);}}
+  function bas(m,t,d){const o=ctx.createOscillator(); o.type='triangle'; o.frequency.value=n(m); const g=ctx.createGain();
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.16,t+1.5); g.gain.setValueAtTime(.16,t+d-1); g.gain.linearRampToValueAtTime(0,t+d+1); o.connect(g); wyjscie(g,.3); o.start(t); o.stop(t+d+1.1);}
+  function serce(t,gl){ // dwa uderzenia jak bicie serca
+    for(const [dt,mn] of [[0,1],[.26,.7]]){const o=ctx.createOscillator(); o.type='sine'; o.frequency.setValueAtTime(70,t+dt); o.frequency.exponentialRampToValueAtTime(38,t+dt+.25);
+      const g=ctx.createGain(); g.gain.setValueAtTime(0,t+dt); g.gain.linearRampToValueAtTime(gl*mn,t+dt+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dt+.45); o.connect(g); g.connect(master); o.start(t+dt); o.stop(t+dt+.5);}}
+  function szarpniecie(m,t,gl){const o=ctx.createOscillator(); o.type='triangle'; o.frequency.value=n(m); const g=ctx.createGain();
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(gl,t+.008); g.gain.exponentialRampToValueAtTime(.0001,t+.6); const f=ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=1800;
+    o.connect(f); f.connect(g); wyjscie(g,.6); o.start(t); o.stop(t+.65);}
+  function planuj(){ if(!ctx||ctx.state!=='running') return; const teraz=ctx.currentTime;
+    while(nastAkord<teraz+.5){ const A=AKORDY[akord%4]; for(const m of A) plama(m,nastAkord,8,.035); bas(BAS[akord%4],nastAkord,8); akord++; nastAkord+=8; }
+    while(nastKrok<teraz+.5){ const A=AKORDY[(akord-1+4)%4]; const t=nastKrok;
+      if(napiecie>.25 && krok%4===0) serce(t,.18+.35*napiecie);
+      if(napiecie>.45){ const wz=[0,2,1,3,2,1,3,2]; szarpniecie(A[wz[krok%8]]+12,t,.035+.05*napiecie); }
+      krok++; nastKrok+=60/(66+30*napiecie)/2; } }
+  function szum(t,d,od,doo,gl){const l=ctx.sampleRate*d, b=ctx.createBuffer(1,l,ctx.sampleRate), x=b.getChannelData(0); for(let i=0;i<l;i++) x[i]=Math.random()*2-1;
+    const s=ctx.createBufferSource(); s.buffer=b; const f=ctx.createBiquadFilter(); f.type='bandpass'; f.Q.value=1.2; f.frequency.setValueAtTime(od,t); f.frequency.exponentialRampToValueAtTime(doo,t+d);
+    const g=ctx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(gl,t+d*.8); g.gain.linearRampToValueAtTime(0,t+d); s.connect(f); f.connect(g); wyjscie(g,.7); s.start(t); s.stop(t+d);}
+  function dzwonek(m,gl=.07,t){t=t??ctx.currentTime; for(const [h,a] of [[1,1],[2.76,.35],[5.4,.12]]){const o=ctx.createOscillator(); o.type='sine'; o.frequency.value=n(m)*h; const g=ctx.createGain();
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(gl*a,t+.005); g.gain.exponentialRampToValueAtTime(.0001,t+2.2/h+.4); o.connect(g); wyjscie(g,1.1); o.start(t); o.stop(t+2.8);}}
+  return {
+    start(){ init(); ctx.resume(); },
+    stan(){ return ctx? ctx.state+' '+ctx.currentTime.toFixed(1)+' n='+napiecie.toFixed(2)+' a='+akord : 'brak'; },
+    pauza(p){ if(!ctx) return; p?ctx.suspend():ctx.resume(); },
+    przelacz(){ wl=!wl; if(ctx){master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(wl?.55:0, ctx.currentTime+.6);} return wl; },
+    napiecie(v){ napiecie=v; },
+    osoba(){ if(!ctx) return; dzwonek(DZWONKI[Math.floor(Math.random()*DZWONKI.length)],.06); },
+    dokument(){ if(!ctx) return; const t=ctx.currentTime; szum(t,1.1,300,2600,.05); dzwonek(86,.05,t+.75); dzwonek(93,.035,t+.95); },
+    promien(){ if(!ctx) return; dzwonek(DZWONKI[3+Math.floor(Math.random()*5)]+12,.03); },
+    dzien(){ if(!ctx) return; const t=ctx.currentTime; szum(t,1.8,150,3500,.07);
+      const o=ctx.createOscillator(); o.type='sine'; o.frequency.setValueAtTime(55,t+1.8); o.frequency.exponentialRampToValueAtTime(30,t+3.6);
+      const g=ctx.createGain(); g.gain.setValueAtTime(0,t+1.8); g.gain.linearRampToValueAtTime(.5,t+1.82); g.gain.exponentialRampToValueAtTime(.0001,t+4.2); o.connect(g); wyjscie(g,.5); o.start(t+1.8); o.stop(t+4.3);
+      dzwonek(62,.06,t+1.85); dzwonek(69,.04,t+2.0); },
+    final(){ if(!ctx) return; napiecie=0; const t=ctx.currentTime+.2; nastAkord=t+14; // D-dur – rozwiązanie
+      for(const m of [50,54,57,62,66,69]) plama(m,t,10,.045); bas(38,t,10);
+      [74,78,81,86,90,93].forEach((m,i)=>dzwonek(m,.06,t+.4+i*.32)); }
+  };
+})();
+
+let tempo=1, pauza=false, gen=0;
+class Anul extends Error{}
+async function czekaj(ms){const g=gen; let zost=ms; while(zost>0){ if(g!==gen) throw new Anul(); await new Promise(r=>setTimeout(r,40)); if(!pauza) zost-=40*tempo; } if(g!==gen) throw new Anul();}
+
+/* ---------- stan drzewa ---------- */
+const W={}; // id -> {el,x,y,tx,ty,dok:0,dane}
+let rodziny=[], liczDok=0, wszystkieDok=[];
+function poz(o){return [X0+o.c*U, Y0+o.r*ROW];}
+function karta(o){
+  const el=document.createElement('div'); el.className='karta'+(o.plec==='k'?' k':'')+(o.hip?' hip':'')+(PROBANDY.has(o.id)?' proband':'');
+  el.innerHTML=`<div class="im"></div><div class="op"></div><div class="dok"><span></span></div><div class="znacznik">nowe dane</div>`;
+  el.style.width=BW+'px'; kartyEl.appendChild(el); return el;}
+function ustawTresc(w,o){w.el.querySelector('.im').innerHTML=o.imie; w.el.querySelector('.op').innerHTML=o.opis; w.el.classList.toggle('hip',!!o.hip); w.dane=o;}
+function rysujLinie(){
+  let d='';
+  const widoczne=id=>W[id]&&W[id].vis;
+  for(const [a,b,ch] of rodziny){
+    if(!widoczne(a)||!widoczne(ch)||(b&&!widoczne(b))) continue;
+    const A=W[a], C=W[ch]; const ya=A.y+BH/2; let mx, top;
+    if(b){const B=W[b]; d+=`M${A.x+BW},${ya}H${B.x}`; mx=(A.x+BW/2+B.x+BW/2)/2; top=ya;} else {mx=A.x+BW/2; top=A.y+BH;}
+    const mid=C.y-(ROW-BH)/2; d+=`M${mx},${top}V${mid}H${C.x+BW/2}V${C.y}`;
+  }
+  if(widoczne('rafal')&&widoczne('justyna')){const R=W.rafal,J=W.justyna; d+=`M${R.x+BW},${R.y+BH/2}H${J.x}`;}
+  sciezka.setAttribute('d',d);
+}
+const sciezka=document.createElementNS('http://www.w3.org/2000/svg','path'); linieEl.appendChild(sciezka);
+function odswiezPolozenie(){for(const id in W){const w=W[id]; w.el.style.left=w.x+'px'; w.el.style.top=w.y+'px';} rysujLinie();}
+async function przesun(ms){ // płynne przejście do pozycji docelowych
+  const start={}; for(const id in W) start[id]=[W[id].x,W[id].y];
+  const t0=performance.now(); let gotowe=false;
+  await new Promise(res=>{function f(){if(pauza){t0p+=0;} const p=Math.min(1,(performance.now()-t0)/ms*tempo); const e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+      for(const id in W){const w=W[id]; w.x=start[id][0]+(w.tx-start[id][0])*e; w.y=start[id][1]+(w.ty-start[id][1])*e;} odswiezPolozenie(); if(p<1) requestAnimationFrame(f); else res();} let t0p=0; requestAnimationFrame(f);});
+}
+function pokazKarte(w,natychmiast){
+  w.vis=true;
+  if(natychmiast){w.el.style.transition='none'; w.el.style.opacity=1; w.el.style.transform='scale(1)'; return;}
+  w.el.animate([{transform:'scale(.15) translateY(30px)',opacity:0,filter:'blur(6px)'},{transform:'scale(1.12)',opacity:1,filter:'blur(0)',offset:.65},{transform:'scale(1)',opacity:1,filter:'blur(0)'}],{duration:900/tempo,easing:'cubic-bezier(.2,.9,.3,1.2)',fill:'forwards'});
+  w.el.style.opacity=1; w.el.style.transform='scale(1)';
+  w.el.classList.remove('blysk'); void w.el.offsetWidth; w.el.classList.add('blysk');
+  wybuch(w.x+BW/2,w.y+BH/2,40); MUZ.osoba();
+}
+function ustawDok(w){const b=w.el.querySelector('.dok'); if(w.dok>0){b.style.display='flex'; b.querySelector('span').textContent=w.dok;}}
+function liczniki(){
+  const vis=Object.values(W).filter(w=>w.vis);
+  animLicz('#l-osoby',vis.reduce((a,w)=>a+(w.dane.n??1),0)); animLicz('#l-pok',new Set(vis.map(w=>w.dane.r)).size); animLicz('#l-dok',liczDok);
+}
+function animLicz(sel,cel){const el=$(sel); const od=+el.textContent; if(isNaN(od)){el.textContent=cel; return;} if(od===cel) return; const t0=performance.now();
+  (function f(){const p=Math.min(1,(performance.now()-t0)/700); el.textContent=Math.round(od+(cel-od)*p); if(p<1) requestAnimationFrame(f);})();}
+function dataPL(d){const [r,m,dz]=d.split('-'); return `${+dz} ${MIESIACE[+m-1]} ${r}`;}
+
+/* ---------- promienie od dokumentu do osób ---------- */
+function promien(x1,y1,x2,y2){
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  const mx=(x1+x2)/2, my=Math.min(y1,y2)-80;
+  p.setAttribute('d',`M${x1},${y1}Q${mx},${my} ${x2},${y2}`);
+  p.setAttribute('fill','none'); p.setAttribute('stroke','#ff7468'); p.setAttribute('stroke-width','2.8'); p.style.filter='drop-shadow(0 0 7px #e5645b)';
+  promEl.appendChild(p); const L=p.getTotalLength(); p.style.strokeDasharray=L; p.style.strokeDashoffset=L;
+  p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:650/tempo,easing:'ease-out',fill:'forwards'});
+  return p;}
+
+/* ---------- jeden dzień ---------- */
+async function stanDnia(i){ najdalej=9999; // natychmiastowy stan na koniec dnia i
+  for(const id in W){W[id].el.remove(); delete W[id];}
+  $('#tasma').innerHTML=''; liczDok=0; rodziny=[];
+  if(i<0){ rysujLinie(); liczniki(); return; }
+  for(let k=0;k<=i;k++){
+    const D=DNI[k];
+    if(k>0){const s=document.createElement('div'); s.className='sep'; s.textContent='·'; $('#tasma').appendChild(s);}
+    for(const o of D.osoby){ if(!W[o.id]){W[o.id]={el:karta(o),dok:0}; } const w=W[o.id]; ustawTresc(w,o); [w.tx,w.ty]=poz(o); w.x=w.tx; w.y=w.ty; pokazKarte(w,true);}
+    for(const dk of D.dokumenty){liczDok++; for(const p of dk.osoby){ if(W[p]){W[p].dok++; ustawDok(W[p]);} } dodajMini(dk,true);}
+    rodziny=D.rodziny;
+  }
+  odswiezPolozenie(); liczniki(); ustawKropki(i); kamera(null,false,true);
+  $('#dzien-info').style.opacity=1; $('#dzien-info .nr').textContent=`Krok ${i+1} z ${DNI.length} · ${DNI[i].nad}`; $('#dzien-info .tyt').textContent=DNI[i].tytul; najdalej=Math.min(...DNI.slice(0,i+1).map(d=>d.rok)); $('#l-rok').textContent=najdalej;
+}
+function dodajMini(dk,natychmiast){const im=document.createElement('img'); im.className='m'; im.src=dk.mini; im.title='Kliknij, aby powiększyć'; im.onclick=()=>LUPA.otworz(dk); $('#tasma').appendChild(im);
+  if(natychmiast) im.classList.add('on'); else requestAnimationFrame(()=>im.classList.add('on'));
+  const t=$('#tasma'); t.scrollLeft=t.scrollWidth; while(t.scrollWidth>t.clientWidth+2 && t.firstChild){t.firstChild.remove();} return im;}
+
+async function plansza(a,b,c,ms){const p=$('#plansza'); p.querySelector('.a').textContent=a; p.querySelector('.b').textContent=b; p.querySelector('.c').textContent=c;
+  p.style.opacity=1; kartyEl.style.transition='opacity .6s,filter .6s'; kartyEl.style.opacity=.25; kartyEl.style.filter='blur(2px)'; linieEl.style.opacity=.25;
+  await czekaj(ms); p.style.opacity=0; kartyEl.style.opacity=1; kartyEl.style.filter='none'; linieEl.style.opacity=1; await czekaj(500);}
+
+async function grajDzien(i){
+  const D=DNI[i], poprzednie=new Set(Object.keys(W).filter(id=>W[id].vis));
+  ustawKropki(i);
+  $('#dzien-info').style.opacity=0;
+  for(const d of D.dokumenty){ new Image().src=d.img; } if(DNI[i+1]) setTimeout(()=>{for(const d of DNI[i+1].dokumenty) new Image().src=d.img;},4000);
+  MUZ.napiecie(.15+.07*i); MUZ.dzien(); kamera(null);
+  await plansza(`Krok ${i+1} z ${DNI.length} · ${D.nad}`, D.tytul, D.lead, 3000);
+  MUZ.napiecie(.35+.08*i);
+  $('#dzien-info .nr').textContent=`Krok ${i+1} z ${DNI.length} · ${D.nad}`; $('#dzien-info .tyt').textContent=D.tytul; $('#dzien-info').style.opacity=1; $('#znak').style.opacity=.85;
+  if(i>0){const s=document.createElement('div'); s.className='sep'; s.textContent='·'; $('#tasma').appendChild(s);}
+  // nowe pozycje i nowe osoby
+  const nowe=[], zmienione=[];
+  for(const o of D.osoby){
+    if(!W[o.id]){W[o.id]={el:karta(o),dok:0,vis:false}; const w=W[o.id]; ustawTresc(w,o); [w.tx,w.ty]=poz(o); w.x=w.tx; w.y=w.ty; nowe.push(w);}
+    else {const w=W[o.id]; const stary=w.dane; [w.tx,w.ty]=poz(o); if(i>0 && (stary.opis!==o.opis || (o.potw&&!stary.potw))) zmienione.push([w,o]); else ustawTresc(w,o);}
+  }
+  rodziny=D.rodziny;
+  const ruch=Object.values(W).some(w=>w.vis&&(Math.abs(w.tx-w.x)>1||Math.abs(w.ty-w.y)>1));
+  if(ruch){ await przesun(1500); }
+  odswiezPolozenie();
+  // osoby, których nie odkrywa żaden dokument tego kroku (albo krok 1) – od razu; resztę odsłaniają dokumenty
+  const wDok=new Set(D.dokumenty.flatMap(d=>d.osoby));
+  const czekaZmiana=new Map(zmienione.map(([w,o])=>[w,o]));
+  function nowaTresc(w){ const o=czekaZmiana.get(w); if(!o) return; czekaZmiana.delete(w);
+    const byla=w.dane.hip; ustawTresc(w,o); w.el.classList.remove('blysk'); void w.el.offsetWidth; w.el.classList.add('blysk');
+    const z=w.el.querySelector('.znacznik'); z.textContent=(byla&&!o.hip)?'potwierdzone aktem':'nowe dane'; z.style.opacity=1; z.style.transform='none'; setTimeout(()=>{z.style.opacity=0; z.style.transform='translateY(4px)';},2600); }
+  nowe.sort((a,b)=>b.dane.r-a.dane.r || a.dane.c-b.dane.c);
+  const odRazu=nowe.filter(w=>D.od_razu ? D.od_razu.includes(w.dane.id) : (i===0 || !wDok.has(w.dane.id)));
+  if(odRazu.length){ kamera(odRazu); if(TEL) await czekaj(700); }
+  for(const w of odRazu){ pokazKarte(w); rysujLinie(); liczniki(); await czekaj(700); }
+  if(odRazu.length) await czekaj(900);
+  // dokumenty
+  const pod=$('#podglad');
+  for(const dk of D.dokumenty){
+    biezacyDok=dk; pod.querySelector('img').src=dk.img; pod.querySelector('.wow').textContent=dk.wow||''; pod.querySelector('.rodz').textContent=dk.rodzaj; pod.querySelector('.pod').textContent=dk.podpis;
+    // podgląd po przeciwnej stronie niż osoby
+    const cele=dk.osoby.map(p=>W[p]).filter(Boolean);
+    const sr=cele.length? cele.reduce((s,w)=>s+w.x,0)/cele.length : 1000;
+    if(sr>880){pod.style.right=''; pod.style.left='40px';} else {pod.style.left=''; pod.style.right='96px';}
+    kamera(cele,true);
+    pod.classList.add('on'); MUZ.napiecie(Math.min(1,.6+.08*i)); MUZ.dokument(); await czekaj(800);
+    const prom=[];
+    await czekaj(650);
+    const r=pod.getBoundingClientRect(), sc=scena.getBoundingClientRect(), s=sc.width/1760;
+    let px=(r.left-sc.left)/s + (sr>880? r.width/s : 0), py=(r.top-sc.top)/s+200;
+    if(TEL){ const pion=innerHeight>innerWidth; px=((pion? r.left+r.width/2 : r.left)-sc.left)/s; py=((pion? r.top : r.top+60)-sc.top)/s; }
+    // najpierw osoby już znane, potem nowe – od najmłodszego pokolenia
+    cele.sort((a,b)=>(a.vis?0:1)-(b.vis?0:1) || b.dane.r-a.dane.r || a.dane.c-b.dane.c);
+    for(const w of cele){ prom.push(promien(px,py,w.x+BW/2,w.y+BH/2)); MUZ.promien(); await czekaj(320);
+      if(!w.vis){ pokazKarte(w); rysujLinie(); await czekaj(350); } else { nowaTresc(w); wybuch(w.x+BW/2,w.y+BH/2,16); }
+      w.el.classList.add('swiec'); w.dok++; ustawDok(w); liczniki(); }
+    liczDok++; liczniki();
+    if(dk.analiza){ await czekaj(1200); await analiza(dk); }
+    await czekaj((dk.ms||2600)+500);
+    pod.classList.remove('on'); for(const p of prom) p.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}).onfinish=()=>p.remove();
+    for(const w of cele) w.el.classList.remove('swiec');
+    dodajMini(dk); await czekaj(550);
+  }
+  const reszta=nowe.filter(w=>!w.vis); if(reszta.length){ kamera(reszta); if(TEL) await czekaj(700); }
+  for(const w of reszta){ pokazKarte(w); rysujLinie(); liczniki(); await czekaj(600); }
+  for(const w of [...czekaZmiana.keys()]) nowaTresc(w);
+  najdalej=Math.min(najdalej,D.rok); animLicz('#l-rok',najdalej);
+  kamera(null); await czekaj(1600);
+}
+
+async function graj(od){
+  const g=++gen;
+  try{
+    if(od>0) await stanDnia(od-1); else await stanDnia(-1);
+    for(let i=od;i<DNI.length;i++){ await grajDzien(i); }
+    await finał();
+  }catch(e){ if(!(e instanceof Anul)) throw e; }
+}
+async function finał(){
+  const vis=Object.values(W).filter(w=>w.vis);
+  $('#final-tekst').innerHTML=`<div><b>${vis.reduce((a,w)=>a+(w.dane.n??1),0)}</b>osób</div><div><b>${new Set(vis.map(w=>w.dane.r)).size}</b>pokoleń</div><div><b>${liczDok}</b>dokumentów</div><div><b>${LAT_WSTECZ}</b>lat wstecz</div>`; $('#znak').style.opacity=0;
+  kamera(null); MUZ.final(); await czekaj(800); const f=$('#final'); f.style.opacity=1; f.style.pointerEvents='auto';
+  kartyEl.style.opacity=.18; linieEl.style.opacity=.18;
+}
+
+/* ---------- lupa: powiększenie dokumentu z pauzą ---------- */
+const LUPA=(()=>{
+  const el=$('#lupa'), ob=el.querySelector('.obszar'), img=el.querySelector('img');
+  let s=1, x=0, y=0, sMin=1, bylaPauza=false, otwarta=false, ciag=null, dotyki=new Map(), pinch=null;
+  function zastosuj(){img.style.transform=`translate(${x}px,${y}px) scale(${s})`;}
+  function dopasuj(){const W=ob.clientWidth, H=ob.clientHeight, w=img.naturalWidth, h=img.naturalHeight;
+    sMin=Math.min((W-40)/w,(H-40)/h); s=sMin; x=(W-w*s)/2; y=(H-h*s)/2; zastosuj();}
+  function zoom(f,cx,cy){const ns=Math.max(sMin*.6,Math.min(sMin*8,Math.max(.2,s*f))); if(cx===undefined){cx=ob.clientWidth/2; cy=ob.clientHeight/2;}
+    x=cx-(cx-x)*ns/s; y=cy-(cy-y)*ns/s; s=ns; zastosuj();}
+  function otworz(dk){
+    if(otwarta) return; otwarta=true; bylaPauza=pauza;
+    if(!pauza){pauza=true; MUZ.pauza(true); $('#b-pauza').textContent='▶';}
+    img.onload=()=>dopasuj(); img.src=dk.img;
+    el.querySelector('.wow').textContent=dk.wow||''; el.querySelector('.rodz').textContent=dk.rodzaj; el.querySelector('.pod').textContent=dk.podpis;
+    const imiona=dk.osoby.map(p=>W[p]&&W[p].dane?W[p].dane.imie.replace(/<[^>]+>/g,' '):null).filter(Boolean);
+    el.querySelector('.kto').textContent=imiona.length?('Potwierdza: '+imiona.join(', ')):'';
+    el.classList.add('on'); if(img.complete&&img.naturalWidth) dopasuj();
+  }
+  function zamknij(){ if(!otwarta) return; otwarta=false; el.classList.remove('on');
+    if(!bylaPauza){pauza=false; MUZ.pauza(false); $('#b-pauza').textContent='⏸';} }
+  ob.addEventListener('wheel',e=>{e.preventDefault(); const r=ob.getBoundingClientRect(); zoom(e.deltaY<0?1.18:1/1.18,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+  ob.addEventListener('dblclick',e=>{const r=ob.getBoundingClientRect(); if(s>sMin*1.5) dopasuj(); else zoom(2.5,e.clientX-r.left,e.clientY-r.top);});
+  ob.addEventListener('pointerdown',e=>{ if(e.target.closest('button')) return; ob.setPointerCapture(e.pointerId); dotyki.set(e.pointerId,[e.clientX,e.clientY]);
+    if(dotyki.size===1){ciag=[e.clientX-x,e.clientY-y]; ob.classList.add('ciagnie');}
+    if(dotyki.size===2){const [a,b]=[...dotyki.values()]; pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),s}; ciag=null;} });
+  ob.addEventListener('pointermove',e=>{ if(!dotyki.has(e.pointerId)) return; dotyki.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pinch&&dotyki.size===2){const [a,b]=[...dotyki.values()], r=ob.getBoundingClientRect(); const d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+      zoom(pinch.s*d/pinch.d/s,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);}
+    else if(ciag){x=e.clientX-ciag[0]; y=e.clientY-ciag[1]; zastosuj();} });
+  const koniec=e=>{dotyki.delete(e.pointerId); if(dotyki.size<2) pinch=null; if(dotyki.size===0){ciag=null; ob.classList.remove('ciagnie');}};
+  ob.addEventListener('pointerup',koniec); ob.addEventListener('pointercancel',koniec);
+  el.querySelectorAll('.przyc button').forEach(b=>b.onclick=()=>{const z=b.dataset.z; if(z==='+') zoom(1.4); else if(z==='-') zoom(1/1.4); else if(z==='0') dopasuj(); else zamknij();});
+  addEventListener('resize',()=>{if(otwarta) dopasuj();});
+  return {otworz, zamknij, get otwarta(){return otwarta;}};
+})();
+let biezacyDok=null;
+$('#podglad').addEventListener('click',()=>{ if(biezacyDok && $('#podglad').classList.contains('on')) LUPA.otworz(biezacyDok); });
+
+/* ---------- analiza dokumentu: kamera po rubrykach ---------- */
+let pomin=false;
+$('#pomin').onclick=()=>{pomin=true;};
+async function analiza(dk){
+  const A=$('#analiza'), war=A.querySelector('.warstwa'), img=war.querySelector('img');
+  const okno=A.querySelector('.okno'), VW=okno.clientWidth||1080, VH=okno.clientHeight||800, IW=dk.analiza_w, IH=dk.analiza_h;
+  pomin=false; war.querySelectorAll('.ramka').forEach(r=>r.remove());
+  img.src=dk.analiza_img; img.style.width=IW+'px'; img.style.height=IH+'px'; war.style.width=IW+'px'; war.style.height=IH+'px';
+  const fit=Math.min(VW/IW,VH/IH)*.96;
+  function kamera(b){ let sc=b? Math.min(VW*.72/b[2], VH*.5/b[3], 3.1) : fit; if(sc<fit) sc=fit;
+    const cx=b? b[0]+b[2]/2 : IW/2, cy=b? b[1]+b[3]/2 : IH/2;
+    let tx=VW/2-cx*sc, ty=VH/2-cy*sc;
+    tx = IW*sc<=VW ? (VW-IW*sc)/2 : Math.min(0,Math.max(VW-IW*sc,tx));
+    ty = IH*sc<=VH ? (VH-IH*sc)/2 : Math.min(0,Math.max(VH-IH*sc,ty));
+    war.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`; return sc; }
+  war.style.transition='none'; kamera(null); void war.offsetWidth; war.style.transition='';
+  const kr=A.querySelector('.kropki2'); kr.innerHTML=dk.analiza.map(()=>'<i></i>').join('');
+  A.querySelector('.rub').textContent=''; A.querySelector('.nr').textContent=''; A.querySelector('.lat').innerHTML=''; 
+  A.querySelector('.odczyt').classList.remove('on'); A.querySelector('.uwaga').classList.remove('on');
+  A.classList.add('on'); MUZ.napiecie(.42);
+  await czekaj(1300);
+  let poprz=null;
+  for(let k=0;k<dk.analiza.length;k++){
+    if(pomin) break;
+    const st=dk.analiza[k];
+    if(poprz){poprz.classList.remove('akt'); poprz.classList.add('stara');}
+    A.querySelector('.odczyt').classList.remove('on'); A.querySelector('.uwaga').classList.remove('on');
+    const sc=kamera(st.box);
+    const r=document.createElement('div'); r.className='ramka';
+    r.style.left=(st.box[0]-3)+'px'; r.style.top=(st.box[1]-3)+'px'; r.style.width=(st.box[2]+6)+'px'; r.style.height=(st.box[3]+6)+'px';
+    r.style.borderWidth=(3/sc)+'px';
+    kr.children[k].classList.add('zr');
+    A.querySelector('.rub').textContent=st.rub; A.querySelector('.nr').textContent=`· ${k+1} z ${dk.analiza.length}`;
+    await czekaj(1050); if(pomin) break;
+    war.appendChild(r); r.classList.add('akt'); MUZ.promien();
+    // pisanie zapisu z księgi
+    const lat=A.querySelector('.lat'); const tekst=st.lat; lat.innerHTML='<span class="kursor"></span>';
+    for(let i=1;i<=tekst.length;i+=2){ if(pomin) break;
+      let t=tekst.slice(0,i).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+      if(st.skresl) t=t.replace(st.skresl,'<s>'+st.skresl+'</s>');
+      lat.innerHTML=t+'<span class="kursor"></span>'; await czekaj(28); }
+    if(pomin) break;
+    let pel=tekst.replace(/&/g,'&amp;').replace(/</g,'&lt;'); if(st.skresl) pel=pel.replace(st.skresl,'<s>'+st.skresl+'</s>');
+    lat.innerHTML=pel;
+    await czekaj(450);
+    A.querySelector('.odczyt').textContent=st.odczyt; A.querySelector('.odczyt').classList.add('on'); MUZ.osoba();
+    await czekaj(700);
+    const u=A.querySelector('.uwaga'); u.textContent=st.uwaga; if(st.uwaga) u.classList.add('on');
+    await czekaj(1500+Math.min(2600,st.uwaga.length*28));
+    poprz=r;
+  }
+  if(poprz){poprz.classList.remove('akt'); poprz.classList.add('stara');}
+  if(!pomin){
+    kamera(null);
+    A.querySelector('.rub').textContent='Cały akt'; A.querySelector('.nr').textContent='';
+    const P=dk.analiza_podsumowanie||{}; A.querySelector('.lat').textContent=P.lat||'';
+    A.querySelector('.odczyt').textContent=P.odczyt||'';
+    A.querySelector('.odczyt').classList.add('on');
+    A.querySelector('.uwaga').textContent=P.uwaga||'';
+    A.querySelector('.uwaga').classList.add('on');
+    await czekaj(4200);
+  }
+  A.classList.remove('on'); MUZ.napiecie(.55); await czekaj(700);
+}
+let biezacy=0;
+function ustawKropki(i){biezacy=i; document.querySelectorAll('#kropki .dz').forEach((k,j)=>{k.classList.toggle('akt',j===i); k.classList.toggle('min',j<i);});}
+DNI.forEach((d,j)=>{const b=document.createElement('button'); b.className='dz'; b.title=`Krok ${j+1} – ${d.tytul}`; b.onclick=()=>skok(j); $('#kropki').appendChild(b);});
+function skok(j){ $('#analiza').classList.remove('on'); MUZ.start(); $('#znak').style.opacity=0; const it=$('#intro'); it.style.opacity=0; it.style.pointerEvents='none'; $('#final').style.opacity=0; $('#final').style.pointerEvents='none'; $('#podglad').classList.remove('on'); promEl.querySelectorAll('path').forEach(p=>p.remove());
+  kartyEl.style.opacity=1; linieEl.style.opacity=1; $('#plansza').style.opacity=0; pauza=false; $('#b-pauza').textContent='⏸'; graj(Math.max(0,Math.min(DNI.length-1,j))); }
+$('#b-wstecz').onclick=()=>skok(biezacy-1);
+$('#b-dalej').onclick=()=>skok(biezacy+1);
+$('#b-pauza').onclick=()=>{pauza=!pauza; MUZ.pauza(pauza); $('#b-pauza').textContent=pauza?'▶':'⏸';};
+$('#b-dzwiek').onclick=()=>{const w=MUZ.przelacz(); $('#b-dzwiek').textContent=w?'🔊':'🔇';};
+addEventListener('pointerdown',()=>MUZ.start(),{once:true});
+const TEMPA=[1,1.6,2.5,0.6]; let ti=0;
+$('#b-tempo').onclick=()=>{ti=(ti+1)%TEMPA.length; tempo=TEMPA[ti]; $('#b-tempo').textContent=tempo+'×';};
+addEventListener('keydown',e=>{ if(LUPA.otwarta){ if(e.code==='Escape') LUPA.zamknij(); return; } if(e.code==='Space'){e.preventDefault(); $('#b-pauza').click();} if(e.code==='ArrowRight') skok(biezacy+1); if(e.code==='ArrowLeft') skok(biezacy-1); });
+function start(){ const i=$('#intro'); i.style.opacity=0; i.style.pointerEvents='none'; skok(0); }
+$('#start').onclick=start; $('#znowu').onclick=()=>skok(0);
+{const m=location.hash.match(/dzien=(\d+)/); if(m||location.hash.includes('auto')){const i=$('#intro'); i.style.opacity=0; i.style.pointerEvents='none'; skok(m?+m[1]-1:0);} }
+</script>
+</body>
+</html>
