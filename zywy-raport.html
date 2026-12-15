@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- seo:start -->
+
+<link rel="canonical" href="https://rodzinnie.org/zywy-raport.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#b3261e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Rodzinnie">
+<meta property="og:url" content="https://rodzinnie.org/zywy-raport.html">
+<meta property="og:title" content="Żywy raport – interaktywna historia rodziny (demo) | Rodzinnie">
+<meta property="og:description" content="Demo interaktywnego raportu genealogicznego: drzewo, w którym każda osoba ma swoje dokumenty, mapa miejsc i oś czasu z historią. Na przykładzie Czakonów z Pawłowic.">
+<meta property="og:image" content="https://rodzinnie.org/img/podglad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+<title>Żywy raport – interaktywna historia rodziny (demo) | Rodzinnie</title>
+<meta name="description" content="Demo interaktywnego raportu genealogicznego: drzewo, w którym każda osoba ma swoje dokumenty, mapa miejsc i oś czasu z historią. Na przykładzie Czakonów z Pawłowic.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{
+  --paper:#f6f1e7; --paper-2:#efe7d6; --card:#fbf8f1; --ink:#22201c; --ink-2:#5a5347;
+  --line:#d8cdb6; --red:#b3261e; --red-ink:#8f1d17; --green:#2f4a3c;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#1b1915; --paper-2:#23201a; --card:#26231d; --ink:#ece5d6; --ink-2:#b0a792;
+  --line:#3d382e; --red:#e5645b; --red-ink:#f08a82; --green:#9cc3ad;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.5vw,2.5rem)}
+h3{font-size:1.25rem}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+.kicker{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink);font-weight:600;margin-bottom:12px}
+.lead{color:var(--ink-2);max-width:60ch;margin-top:14px}
+
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font-family:var(--serif);font-size:1.4rem;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo .tag{font:500 .78rem var(--sans);color:var(--ink-2);letter-spacing:.04em;border-left:1px solid var(--line);padding-left:10px}
+@media (max-width:420px){.logo .tag{display:none}}
+.logo i{display:block;width:18px;height:18px;border:2.5px solid var(--red);border-radius:2px}
+nav{display:flex;gap:22px;font-size:.95rem}
+nav a{text-decoration:none;color:var(--ink-2)}
+nav a:hover{color:var(--ink)}
+@media (max-width:720px){header .wrap{height:auto;flex-wrap:wrap;padding-top:10px;row-gap:2px}nav{width:100%;overflow-x:auto;white-space:nowrap;gap:18px;align-items:center;padding:6px 0 8px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:none}header .wrap{position:relative}nav .btn{position:absolute;right:24px;top:9px}html{scroll-padding-top:100px}}
+
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:4px;border:0;font:600 1rem var(--sans);cursor:pointer}
+.btn:hover{background:var(--red-ink)}
+@media (prefers-color-scheme:dark){.btn{color:#1b1915}.btn:hover{color:#1b1915}}
+.btn.small{padding:8px 14px;font-size:.9rem}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink-2)}
+.btn.ghost:hover{background:var(--paper-2);color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+.hero{padding:64px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero p.lead{font-size:1.15rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+/* karta „aktu” z czerwoną ramką */
+.akt{background:var(--card);border:1px solid var(--line);padding:26px 26px 22px;font-family:var(--serif);box-shadow:0 12px 30px -18px rgba(0,0,0,.45);transform:rotate(1.2deg)}
+.akt small{display:block;font:600 .7rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+.akt .row{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:9px 8px;font-style:italic;color:var(--ink-2);border-bottom:1px dotted var(--line)}
+.akt .row b{font-style:normal;font-weight:400}
+.akt .row.hit{border:2.5px solid var(--red);border-radius:2px;color:var(--ink);margin:4px -4px;position:relative}
+.akt .row.hit::after{content:"to ten wpis";position:absolute;right:-8px;top:-13px;background:var(--red);color:#fff;font:600 .68rem var(--sans);letter-spacing:.06em;padding:2px 8px;border-radius:2px}
+@media (prefers-color-scheme:dark){.akt .row.hit::after{color:#1b1915}}
+.akt figcaption{font:.82rem var(--sans);color:var(--ink-2);margin-top:14px}
+
+.band{background:var(--paper-2);border-block:1px solid var(--line)}
+.grid{display:grid;gap:20px;margin-top:36px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px}
+.card p{color:var(--ink-2);margin-top:8px;font-size:.97rem}
+
+.steps{counter-reset:s}
+.steps .card{border-top:3px solid var(--green)}
+.steps .card::before{counter-increment:s;content:"0" counter(s);font:700 1.6rem var(--serif);color:var(--green);display:block;margin-bottom:10px}
+
+.finds .card{border-left:3px solid var(--red)}
+.finds .card span{font:600 .75rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--red-ink)}
+.finds h3{margin-top:6px}
+
+.price{display:flex;flex-direction:column}
+.price .amt{font:700 1.9rem var(--serif);margin-top:10px;font-variant-numeric:tabular-nums}
+.price ul{margin:14px 0 0;padding-left:18px;color:var(--ink-2);font-size:.95rem}
+.price li{margin:4px 0}
+.price.top{border:2.5px solid var(--red)}
+.note{margin-top:22px;color:var(--ink-2);font-size:.95rem;max-width:75ch}
+
+.src{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.src li{border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:99px;font-size:.9rem}
+
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:600 1.1rem var(--serif)}
+details p{color:var(--ink-2);margin-top:10px;max-width:70ch}
+
+form{display:grid;gap:14px;max-width:560px;margin-top:28px}
+label{font-weight:600;font-size:.92rem;display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:11px 12px;width:100%}
+textarea{min-height:130px;resize:vertical}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--ink-2);font-size:.9rem}
+
+.doc{max-width:780px}
+.doc h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:14px}
+.doc h2{font-size:1.7rem;margin:56px 0 6px}
+.doc h3{font-size:1.15rem;margin:28px 0 8px}
+.doc p,.doc li{color:var(--ink-2)}
+.doc p{margin:12px 0}
+.doc ul{padding-left:22px}
+.doc li{margin:6px 0}
+.case-meta{font:600 .78rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--red-ink)}
+.tbl{overflow-x:auto;margin:16px 0}
+.doc table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--paper-2)}
+.scans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media (max-width:640px){.scans{grid-template-columns:1fr}}
+.scans figure{margin:0}
+.scans img{width:100%;height:auto;border:1px solid var(--line);background:#fff;display:block}
+.scans figcaption{font-size:.82rem;color:var(--ink-2);margin-top:6px}
+.verdict{display:grid;gap:10px;margin:18px 0}
+.verdict div{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);padding:12px 16px;border-radius:3px}
+.verdict div.hyp{border-left-color:#b8862b}
+.verdict div.no{border-left-color:var(--ink-2)}
+.verdict b{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;color:var(--ink)}
+.verdict p{margin:0}
+.lang{font:600 .8rem var(--sans);letter-spacing:.06em;border:1px solid var(--line);border-radius:3px;padding:3px 7px;text-decoration:none;color:var(--ink-2)}
+
+.lr{max-width:1180px}
+.lr h1{font-size:clamp(1.9rem,4.5vw,2.8rem)}
+.panes{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+@media (max-width:900px){.panes{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+.box h2{font-size:1.15rem;margin:0 0 12px;border:0}
+.tree{display:flex;flex-direction:column;align-items:center;gap:0}
+.gen{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
+.link{width:2px;height:22px;background:var(--ink-2);margin:0 auto}
+.link.hyp{background:none;border-left:2px dashed #b8862b;width:0}
+.link-label{font:600 .72rem var(--sans);color:#8a6a1f;margin:-2px 0 2px;letter-spacing:.04em}
+.p{font:inherit;text-align:left;cursor:pointer;background:var(--paper);border:1.5px solid var(--line);border-radius:5px;padding:9px 12px;min-width:150px;color:var(--ink)}
+.p b{display:block;font-family:var(--serif);font-size:1rem}
+.p small{color:var(--ink-2);font-size:.8rem}
+.p:hover{border-color:var(--ink-2)}
+.p.on{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 22%,transparent)}
+.p.hyp{border-style:dashed;border-color:#b8862b}
+.p.small{min-width:0;padding:6px 9px}
+.p.small b{font-size:.9rem}
+.couple{display:flex;align-items:center;gap:6px}
+.couple .x{color:var(--ink-2);font-size:.9rem}
+.badge{display:inline-block;font:700 .68rem var(--sans);letter-spacing:.08em;text-transform:uppercase;border-radius:3px;padding:2px 6px;vertical-align:middle}
+.badge.ok{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green)}
+.badge.hy{background:#b8862b26;color:#8a6a1f}
+@media (prefers-color-scheme:dark){.badge.hy{color:#e0b860}}
+.detail h3{margin:0 0 4px;font-size:1.35rem}
+.detail .meta{color:var(--ink-2);font-size:.92rem;margin-bottom:10px}
+.facts{list-style:none;padding:0;margin:10px 0}
+.facts li{padding:8px 0;border-top:1px dotted var(--line);font-size:.95rem;color:var(--ink)}
+.facts li .badge{margin-right:6px}
+.doclink{font:inherit;color:var(--red-ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.doc-card{margin-top:12px;border-top:2px solid var(--line);padding-top:12px}
+.doc-card img{width:100%;height:auto;border:1px solid var(--line);background:#fff}
+.doc-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.88rem;margin:10px 0}
+.doc-card dt{color:var(--ink-2)}
+.doc-card dd{margin:0}
+.doc-card blockquote{margin:8px 0;padding:8px 12px;border-left:3px solid var(--red);background:var(--paper);font-size:.9rem}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:62px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:54px 1fr;gap:28px;padding:7px 0;position:relative;font-size:.94rem}
+.tl li:after{content:"";position:absolute;left:57px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--ink-2)}
+.tl li.fam:after{border-color:var(--red);background:var(--red)}
+.tl li.hy:after{border-color:#b8862b;border-style:dashed}
+.tl .y{font:700 .95rem var(--serif);text-align:right}
+.tl .hist{color:var(--ink-2)}
+.tl button{all:unset;cursor:pointer;border-bottom:1px dotted var(--ink-2)}
+#map{height:420px;border-radius:5px;border:1px solid var(--line);z-index:0}
+.mapnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.mapnav button{font:600 .85rem var(--sans);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer;color:var(--ink)}
+.legend{font-size:.85rem;color:var(--ink-2);display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.legend .l1:before{border:1.5px solid var(--line);background:var(--paper)}
+.legend .l2:before{border:1.5px dashed #b8862b}
+.legend .l3:before{background:var(--red);border-radius:50%}
+.demo-note{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:10px 14px;font-size:.9rem;color:var(--ink-2);margin-top:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/"><i aria-hidden="true"></i>Rodzinnie<span class="tag">poszukiwanie przodków</span></a><nav aria-label="Główna"><a href="/przyklady.html">Przykłady</a><a href="/#cennik">Cennik</a><a class="btn small" href="/#kontakt">Napisz</a></nav></div></header>
+<main><section style="padding-top:40px"><div class="wrap lr">
+
+<p class="kicker">Żywy raport · demo</p>
+<h1>Czakonowie z Pawłowic – historia rodziny do klikania</h1>
+<p class="lead">Tak może wyglądać Twój raport: zamiast stosu kartek – strona, którą wysyłasz całej rodzinie. Kliknij osobę w drzewie, żeby zobaczyć jej dokumenty, odczyt i tłumaczenie. Przy każdym fakcie widać, czy jest <span class="badge ok">pewny</span>, czy to <span class="badge hy">hipoteza</span>.</p>
+
+<div class="panes">
+  <div class="box">
+    <h2>Drzewo</h2>
+    <div class="tree" id="tree"></div>
+    <div class="legend"><span class="l1">udokumentowane</span><span class="l2">hipoteza</span></div>
+  </div>
+  <div class="box detail" id="detail"></div>
+</div>
+
+<div class="panes">
+  <div class="box">
+    <h2>Mapa miejsc</h2>
+    <div class="mapnav" id="mapnav"></div>
+    <div id="map" role="region" aria-label="Mapa miejsc z historii rodziny"></div>
+    <p class="legend" style="margin-top:8px">Mapa współczesna (OpenStreetMap). W raporcie dla klienta mogą dojść dawne mapy z czasów przodków.</p>
+  </div>
+  <div class="box">
+    <h2>Oś czasu</h2>
+    <ul class="tl" id="tl"></ul>
+    <div class="legend"><span class="l3">rodzina</span><span>○ historia</span></div>
+  </div>
+</div>
+
+<div class="demo-note">To demo zbudowane na poszukiwaniach mojej własnej rodziny i źródłach publicznie dostępnych. W raporcie dla klienta skan jest przy każdym dokumencie, którego kopię archiwum pozwala przekazać; tu część dokumentów pokazuję tylko jako odczyt, bo prawa do ich publikacji ma archiwum. Osoby żyjące nie są pokazane.</div>
+
+<h2 style="margin-top:48px">Chcesz taki raport o swojej rodzinie?</h2>
+<p>Żywy raport dostajesz w pakietach Gałąź i Ród – razem z raportem w PDF i plikiem drzewa. Zacznij od bezpłatnej rozmowy.</p>
+<div class="cta"><a class="btn" href="/#kontakt">Umów „pierwszy trop”</a><a class="btn ghost" href="/#cennik">Zobacz cennik</a></div>
+
+</div></section></main>
+<footer><div class="wrap">© 2026 Rodzinnie · <a href="/">Strona główna</a> · <a href="/przyklady.html">Przykłady</a> · <a href="mailto:kontakt@rodzinnie.org">kontakt@rodzinnie.org</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></div></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+const D = {"tytul": "Żywy raport – interaktywna historia rodziny (demo) | Rodzinnie", "opis": "Demo interaktywnego raportu genealogicznego: drzewo, w którym każda osoba ma swoje dokumenty, mapa miejsc i oś czasu z historią. Na przykładzie Czakonów z Pawłowic.", "etykieta": "Żywy raport · demo", "naglowek": "Czakonowie z Pawłowic – historia rodziny do klikania", "wstep_html": "Tak może wyglądać Twój raport: zamiast stosu kartek – strona, którą wysyłasz całej rodzinie. Kliknij osobę w drzewie, żeby zobaczyć jej dokumenty, odczyt i tłumaczenie. Przy każdym fakcie widać, czy jest <span class=\"badge ok\">pewny<\/span>, czy to <span class=\"badge hy\">hipoteza<\/span>.", "uwaga_html": "To demo zbudowane na poszukiwaniach mojej własnej rodziny i źródłach publicznie dostępnych. W raporcie dla klienta skan jest przy każdym dokumencie, którego kopię archiwum pozwala przekazać; tu część dokumentów pokazuję tylko jako odczyt, bo prawa do ich publikacji ma archiwum. Osoby żyjące nie są pokazane.", "publiczne": true, "start": "karol", "trasa": [0, 3, 4, 5], "drzewo": [{"osoby": ["kat"]}, {"polaczenie": "hipoteza", "etykieta": "związek niepotwierdzony"}, {"para": ["jozef", "zuzanna"]}, {"polaczenie": "pewne"}, {"para": ["jerzy", "annamarta"]}, {"polaczenie": "pewne"}, {"osoby": ["karol"]}], "dokumenty": {"kat1723": {"t": "Kataster karoliński – deklaracja 1723, Jarząbkowice", "date": "1723", "where": "Archiwum Państwowe we Wrocławiu", "ref": "82/164/0/15/189, fol. 315", "img": "/img/kataster-1723-jarzabkowice.jpg", "read": "Kuba Czakon · Martin Czakon · Simon Czakon · Caspar Czakon", "tr": "Rubryka ogrodów: czterech posiadaczy o nazwisku Czakon (poz. 4, 5, 7, 8).", "access": "skan online – szukajwarchiwach.gov.pl"}, "kat1726": {"t": "Kataster karoliński – rewizja (przedłożona 20 maja 1726), Jarząbkowice", "date": "1725–1726", "where": "Archiwum Państwowe we Wrocławiu", "ref": "82/164/0/15/189, fol. 324", "img": "/img/kataster-1726-jarzabkowice.jpg", "read": "Jakob Czakan · Martin Czakan · Simon Czakan · Caspar Czakan", "tr": "Ci sami czterej posiadacze, w tej samej kolejności i z tym samym wysiewem ogrodu.", "access": "skan online – szukajwarchiwach.gov.pl"}, "slub1894": {"t": "Akt małżeństwa nr 4/1894, USC Pawłowice", "date": "29.01.1894", "where": "Urząd Stanu Cywilnego Pawłowice (księga w archiwum)", "ref": "akt 4/1894", "read": "(odczyt z aktu – skan do wglądu w raporcie dla rodziny)", "tr": "Jerzy Czakon, parobek, ur. 11.04.1868 w Pawłowicach, syn chałupnika Józefa Czakona i zmarłej Zuzanny z d. Zochorek, katolik – oraz Anna Marta z d. Grzegorzek, ur. 20.07.1856 w Kobielicach, córka zagrodnika Filipa Grzegorzka i Marii z d. Stokłosa, wdowa po Pawle Beloku, katoliczka.", "access": "Skanoteka Polskiego Towarzystwa Genealogicznego"}, "vl1919": {"t": "Pruska lista strat, Preußen nr 1367", "date": "17.02.1919", "where": "Deutsche Verlustlisten", "ref": "wyd. 2335, s. 29223", "img": "/img/lista-strat-1919-czakon.jpg", "read": "Czakon, Karl — 26. 10. 94 Pawlowitz, Pleß — vermißt.", "tr": "Czakon, Karol — 26.10.1894, Pawłowice, powiat pszczyński — zaginiony.", "access": "skan online – genealogy.net"}, "icrc1918": {"t": "Amerykańska lista jeńców AK 2090", "date": "22.11.1918", "where": "Archiwum Międzynarodowego Komitetu Czerwonego Krzyża", "ref": "List No. 98, Page 21", "read": "106115 — Czakon — Karl — Oct. 26/94 — Musketier — 6th Co. 2nd Bn. Inf.Regt. 353 — Father, Czakon Georg, Pawlowitz Kreis Pless — Argonnen, Nov. 1st 1918", "tr": "Jeniec nr 106115, Karol Czakon, ur. 26.10.1894, muszkieter 6. kompanii II batalionu pułku piechoty 353. Ojciec: Jerzy Czakon, Pawłowice. Wzięty do niewoli w Argonach 1.11.1918.", "access": "online – grandeguerre.icrc.org (skan do użytku prywatnego)"}, "ir353": {"t": "Historia pułku piechoty nr 353 (A. Tondera, 1938)", "date": "1938", "where": "Württembergische Landesbibliothek (skan cyfrowy)", "ref": "„Das Infanterie-Regiment Nr. 353”", "read": "(książka nie wymienia Karola z nazwiska)", "tr": "Opis drogi 6. kompanii: 1915–1917 nad jeziorem Gateni na Łotwie; przerzut na zachód na przełomie 1917/1918; 1.11.1918 linia Rémonville–Andevanne – pułk traci 17 oficerów i 543 żołnierzy, w większości wziętych do niewoli.", "access": "online – digital.wlb-stuttgart.de"}}, "osoby": {"kat": {"name": "Jakub, Marcin, Szymon, Kasper i Jerzy Czakanowie", "dates": "1723–1726", "place": "Jarząbkowice", "status": "hy", "about": "Pięciu Czakanów z Jarząbkowic w katastrze karolińskim – na długo przed aktami, od których zaczyna się udokumentowana linia rodziny.", "facts": [["ok", "Jakub, Marcin, Szymon i Kasper – posiadacze ogrodów w deklaracji z 1723 r.", "kat1723"], ["ok", "Ci sami czterej, w tej samej kolejności i z tym samym wysiewem, w rewizji przedłożonej w 1726 r.", "kat1726"], ["ok", "W innych rubrykach jest piąty, Jerzy (staw, las, dwie krowy i świnia); Marcin podpisał deklarację jako przysiężny wsi.", null], ["hy", "Któryś z nich może być przodkiem Józefa z Pawłowic – ta sama okolica i rzadkie nazwisko, ale łańcuch aktów ma jeszcze lukę.", null]]}, "jozef": {"name": "Józef Czakon", "dates": "żył w 1894", "place": "Pawłowice", "status": "ok", "sp": "zuzanna", "about": "Chałupnik w Pawłowicach. Znany z aktu ślubu syna Jerzego z 1894 r., w którym jest wymieniony jako żyjący.", "facts": [["ok", "W 1894 r. chałupnik w Pawłowicach; jego żona Zuzanna z d. Zochorek już nie żyła.", "slub1894"], ["hy", "Pochodzenie Józefa nie jest jeszcze ustalone – trwa poszukiwanie jego rodziców.", null]]}, "zuzanna": {"name": "Zuzanna z d. Zochorek", "dates": "zm. przed 1894", "place": "Pawłowice", "status": "ok", "about": "Żona Józefa. W 1894 r. już nie żyła.", "facts": [["ok", "W akcie ślubu syna z 1894 r. określona jako zmarła.", "slub1894"]]}, "jerzy": {"name": "Jerzy (Georg) Czakon", "dates": "ur. 11.04.1868", "place": "Pawłowice", "status": "ok", "sp": "annamarta", "about": "Parobek z Pawłowic, ojciec Karola.", "facts": [["ok", "Urodzony 11.04.1868 w Pawłowicach, syn Józefa i Zuzanny.", "slub1894"], ["ok", "29.01.1894 poślubił Annę Martę z d. Grzegorzek, wdowę po Pawle Beloku.", "slub1894"], ["ok", "W 1918 r. wskazany jako ojciec Karola na amerykańskiej liście jeńców.", "icrc1918"]]}, "annamarta": {"name": "Anna Marta z d. Grzegorzek", "dates": "ur. 20.07.1856", "place": "Kobielice → Pawłowice", "status": "ok", "about": "Córka zagrodnika Filipa Grzegorzka i Marii z d. Stokłosa. Przy ślubie z Jerzym – wdowa po Pawle Beloku.", "facts": [["ok", "Urodzona 20.07.1856 w Kobielicach.", "slub1894"], ["ok", "Wyszła za Jerzego Czakona 29.01.1894.", "slub1894"], ["hy", "Najpewniej matka Karola – żadne odnalezione źródło nie nazywa jej tak wprost.", null]]}, "karol": {"name": "Karol (Karl) Czakon", "dates": "26.10.1894 – 9.04.1967", "place": "Pawłowice", "status": "ok", "about": "Żołnierz armii niemieckiej w I wojnie światowej, jeniec amerykański z Argonów.", "facts": [["ok", "Urodzony 26.10.1894 w Pawłowicach (nie w Studzionce, jak głosił przekaz rodzinny).", "vl1919"], ["ok", "Muszkieter 6. kompanii II batalionu pułku piechoty nr 353.", "icrc1918"], ["ok", "1.11.1918 wzięty do niewoli amerykańskiej w Argonach – jeniec nr 106115.", "icrc1918"], ["ok", "17.02.1919 na pruskiej liście strat jako zaginiony.", "vl1919"], ["hy", "1915–1917 front łotewski (jezioro Gateni) – droga jego kompanii według historii pułku.", "ir353"], ["hy", "Matką Karola była najpewniej Anna Marta z d. Grzegorzek: akt zgonu podaje matkę „Anna”, a Karol urodził się dziewięć miesięcy po jej ślubie z Jerzym. Aktu urodzenia nie odnaleziono.", "slub1894"], ["hy", "Powrót z niewoli najpewniej w 1919 lub na początku 1920 r. – wniosek o akta do Bundesarchiv jest w przygotowaniu.", null]]}}, "miejsca": [{"k": "Pawłowice", "ll": [49.9609, 18.7162], "txt": "Dom rodziny: Józef, Jerzy, Karol."}, {"k": "Jarząbkowice", "ll": [49.9027, 18.7095], "txt": "Czterej Czakanowie w katastrze 1723–1726."}, {"k": "Kobielice", "ll": [50.0106, 18.8655], "txt": "Miejsce urodzenia Anny Marty z d. Grzegorzek (1856)."}, {"k": "Jezioro Gateni (Łotwa)", "ll": [55.7036, 26.5544], "txt": "Odcinek frontu 6. kompanii IR 353 w latach 1915–1917 (historia pułku)."}, {"k": "Bohain", "ll": [49.9867, 3.4548], "txt": "Wyładunek pułku na froncie zachodnim, styczeń 1918 (historia pułku)."}, {"k": "Rémonville – Andevanne", "ll": [49.3877, 5.0623], "txt": "Linia pułku 1.11.1918 według historii pułku. Tego dnia Karol trafił w Argonach do niewoli amerykańskiej."}], "widoki": {"Śląsk": [[49.88, 18.62], [50.04, 18.92]], "Droga Karola": [[49.2, 3.2], [56.0, 27.0]]}, "os_czasu": [["1723", "Kataster karoliński: pięciu Czakanów w Jarząbkowicach", "fam hy", "kat"], ["1856", "Urodziny Anny Marty z d. Grzegorzek w Kobielicach", "fam", "annamarta"], ["1868", "Urodziny Jerzego Czakona w Pawłowicach", "fam", "jerzy"], ["1874", "W Prusach zaczynają działać urzędy stanu cywilnego (1 października)", "", null], ["1894", "Ślub Jerzego i Anny Marty (29 stycznia); urodziny Karola (26 października)", "fam", "karol"], ["1914", "Wybuch I wojny światowej", "", null], ["1915", "Kompania Karola na froncie łotewskim, nad jeziorem Gateni", "fam hy", "karol"], ["1918", "Front zachodni; 1 listopada niewola amerykańska w Argonach", "fam", "karol"], ["1919", "Lista strat: „zaginiony” (17 lutego); powrót z niewoli najpewniej w 1919 lub na początku 1920", "fam hy", "karol"], ["1921", "Plebiscyt na Górnym Śląsku", "", null], ["1922", "Pawłowice w granicach Polski", "", null], ["1967", "Śmierć Karola (9 kwietnia)", "fam", "karol"]]};
+const DOCS=D.dokumenty, PEOPLE=D.osoby, PLACES=D.miejsca, VIEWS=D.widoki, TL=D.os_czasu;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const badge = st => st==="ok" ? '<span class="badge ok">pewne</span>' : '<span class="badge hy">hipoteza</span>';
+function pbtn(id, small){ const p=PEOPLE[id]; return `<button class="p ${p.status==="hy"?"hyp":""} ${small?"small":""}" data-id="${id}" aria-pressed="false"><b>${esc(p.name)}</b><small>${esc(p.dates)}</small></button>`; }
+$("#tree").innerHTML = D.drzewo.map(g => {
+  if (g.polaczenie) return g.polaczenie === "hipoteza"
+    ? `<div class="link hyp"></div>${g.etykieta?`<div class="link-label">${esc(g.etykieta)}</div><div class="link hyp"></div>`:""}`
+    : `<div class="link"></div>`;
+  if (g.para) return `<div class="gen"><div class="couple">${pbtn(g.para[0],1)}<span class="x">×</span>${pbtn(g.para[1],1)}</div></div>`;
+  return `<div class="gen">${g.osoby.map(id=>pbtn(id)).join("")}</div>`;
+}).join("");
+function showDoc(id){
+  const d=DOCS[id]; const box=$("#doccard"); if(!d||!box) return;
+  box.innerHTML = `<h4 style="margin:0 0 6px;font-family:var(--serif)">${esc(d.t)}</h4>
+    ${d.img?`<img src="${d.img}" alt="Skan: ${esc(d.t)} – właściwy wpis w czerwonej ramce" loading="lazy">`:""}
+    <dl><dt>Data</dt><dd>${esc(d.date)}</dd><dt>Gdzie</dt><dd>${esc(d.where)}</dd><dt>Sygnatura</dt><dd>${esc(d.ref)}</dd><dt>Dostęp</dt><dd>${esc(d.access)}</dd></dl>
+    <b style="font-size:.85rem">Odczyt</b><blockquote>${esc(d.read)}</blockquote>
+    <b style="font-size:.85rem">Tłumaczenie / treść</b><blockquote>${esc(d.tr)}</blockquote>`;
+}
+function show(id){
+  const p=PEOPLE[id];
+  document.querySelectorAll(".p").forEach(b=>{const on=b.dataset.id===id; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on);});
+  const firstDoc=(p.facts.find(f=>f[2])||[])[2];
+  $("#detail").innerHTML = `<h3>${esc(p.name)}</h3><div class="meta">${esc(p.dates)} · ${esc(p.place)} · ${badge(p.status)}</div>
+    <p style="margin:0">${esc(p.about)}</p>
+    <ul class="facts">${p.facts.map(f=>`<li>${badge(f[0])}${esc(f[1])}${f[2]?` <button class="doclink" data-doc="${f[2]}">dokument →</button>`:""}</li>`).join("")}</ul>
+    <div class="doc-card" id="doccard"></div>`;
+  if(firstDoc) showDoc(firstDoc);
+}
+document.addEventListener("click", e=>{
+  const b=e.target.closest(".p"); if(b){ show(b.dataset.id); return; }
+  const d=e.target.closest(".doclink"); if(d){ showDoc(d.dataset.doc); document.getElementById("doccard").scrollIntoView({behavior:"smooth",block:"nearest"}); return; }
+  const t=e.target.closest("[data-person]"); if(t){ show(t.dataset.person); document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"}); }
+});
+$("#tl").innerHTML = TL.map(([y,t,c,p])=>`<li class="${c||""}"><span class="y">${y}</span><span class="${c?"":"hist"}">${p?`<button data-person="${p}">${esc(t)}</button>`:esc(t)}</span></li>`).join("");
+show(D.start);
+if (window.L) {
+  const map = L.map("map",{scrollWheelZoom:false});
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  PLACES.forEach(p=>L.circleMarker(p.ll,{radius:8,color:"#b3261e",weight:2,fillColor:"#b3261e",fillOpacity:.75}).addTo(map).bindPopup(`<b>${esc(p.k)}</b><br>${esc(p.txt)}`));
+  if (D.trasa && D.trasa.length) L.polyline(D.trasa.map(i=>PLACES[i].ll),{color:"#b3261e",weight:2,dashArray:"6 6",opacity:.7}).addTo(map);
+  map.fitBounds(Object.values(VIEWS)[0]);
+  $("#mapnav").innerHTML = Object.keys(VIEWS).map(k=>`<button data-view="${k}">${k}</button>`).join("");
+  $("#mapnav").addEventListener("click",e=>{const v=e.target.dataset.view; if(v) map.fitBounds(VIEWS[v]);});
+} else { $("#map").innerHTML='<p style="padding:16px">Mapa nie wczytała się.</p>'; }
+</script>
+</body>
+</html>

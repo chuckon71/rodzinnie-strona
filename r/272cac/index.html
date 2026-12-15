@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Film dla rodziny | Rodzinnie</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+html,body{height:100%;margin:0;background:#100e0a;color:#f6f1e7;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+p{max-width:30em;margin:0}
+</style>
+</head>
+<body>
+<p id="st">Wczytuję film… To kilka megabajtów, chwilę potrwa.</p>
+<script>
+(async()=>{
+  const st=document.getElementById('st'), h=location.hash.slice(1);
+  if(!/^[0-9a-f]{32}$/.test(h)){ st.textContent='Ten adres jest niepełny. Otwórz cały link z wiadomości – razem z częścią po znaku #.'; return; }
+  try{
+    const klucz=await crypto.subtle.importKey('raw',Uint8Array.from(h.match(/../g).map(x=>parseInt(x,16))),'AES-GCM',false,['decrypt']);
+    const odp=await fetch('film.bin'); if(!odp.ok) throw new Error('brak pliku');
+    const b=new Uint8Array(await odp.arrayBuffer());
+    const jawne=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},klucz,b.slice(12));
+    const strona=new TextDecoder().decode(jawne);
+    document.open(); document.write(strona); document.close();
+  }catch(e){ st.textContent='Nie udało się otworzyć filmu. Sprawdź, czy link jest cały, i spróbuj ponownie.'; }
+})();
+</script>
+</body>
+</html>
